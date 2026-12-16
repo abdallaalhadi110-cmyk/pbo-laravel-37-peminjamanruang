@@ -2,14 +2,33 @@
 
 namespace App\Domain\Facilities;
 
+use App\Models\Facility;
 use InvalidArgumentException;
 
 /**
- * Static Factory untuk memetakan data fasilitas menjadi objek polimorfik CampusFacility.
- * Pertemuan 10: Static Method.
+ * Static Factory untuk memetakan Model Eloquent Facility atau array menjadi objek polimorfik CampusFacility.
+ * Pertemuan 10 & 12: Static Factory + Relasi Objek & Database.
  */
 final class FacilityFactory
 {
+    public static function fromModel(Facility $facility): CampusFacility
+    {
+        $facility->loadMissing('building');
+
+        return self::createFromArray([
+            'facility_type' => $facility->facility_type,
+            'code' => $facility->code,
+            'name' => $facility->name,
+            'building_name' => $facility->building?->name ?? '-',
+            'capacity' => $facility->capacity,
+            'floor' => $facility->floor,
+            'hourly_operational_cost' => $facility->hourly_operational_cost,
+            'status' => $facility->status,
+            'requires_tech_approval' => $facility->requires_tech_approval,
+            'specifications' => $facility->specifications ?? [],
+        ]);
+    }
+
     /**
      * @param  array<string, mixed>  $attributes
      */
