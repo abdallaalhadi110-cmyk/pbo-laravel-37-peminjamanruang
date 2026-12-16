@@ -2,21 +2,23 @@
 
 namespace App\Providers;
 
+use App\Interfaces\ConflictCheckerInterface;
+use App\Interfaces\PermitGeneratorInterface;
+use App\Services\Permit\PermitLetterGenerator;
+use App\Services\Scheduling\ScheduleConflictChecker;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->bind(ConflictCheckerInterface::class, function () {
+            return new ScheduleConflictChecker();
+        });
+
+        $this->app->bind(PermitGeneratorInterface::class, PermitLetterGenerator::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //

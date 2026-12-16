@@ -2,24 +2,29 @@
 
 namespace App\Services\Scheduling;
 
+use App\Domain\Borrowing\BorrowingPolicy;
 use App\Domain\Facilities\CampusFacility;
 use App\Domain\Scheduling\TimeSlot;
+use App\Exceptions\BorrowingDomainException;
 use App\Exceptions\ScheduleConflictException;
 use App\Interfaces\ConflictCheckerInterface;
+use App\Models\Borrowing;
+use App\Models\Facility;
 
 /**
- * Implementasi awal ConflictCheckerInterface berbasis domain TimeSlot dan buffer fasilitas.
- * Pertemuan 9: Interface.
+ * Implementasi ConflictCheckerInterface terintegrasi Eloquent ORM & mode in-memory untuk testing.
+ * Mendeteksi bentrok termasuk buffer persiapan fasilitas dan menyarankan alternatif jadwal/ruangan.
+ * Pertemuan 9, 11, 12, 13: Interface, Exception Handling, ORM, & Service Layer.
  */
 class ScheduleConflictChecker implements ConflictCheckerInterface
 {
-    /** @var array<int, array<int, array<string, mixed>>> */
-    private array $inMemoryBookings = [];
+    /** @var array<int, array<int, array<string, mixed>>>|null */
+    private ?array $inMemoryBookings;
 
     /**
-     * @param  array<int, array<int, array<string, mixed>>>  $inMemoryBookings
+     * @param  array<int, array<int, array<string, mixed>>>|null  $inMemoryBookings
      */
-    public function __construct(array $inMemoryBookings = [])
+    public function __construct(?array $inMemoryBookings = null)
     {
         $this->inMemoryBookings = $inMemoryBookings;
     }
@@ -33,10 +38,6 @@ class ScheduleConflictChecker implements ConflictCheckerInterface
         return count($this->findConflictingBookings($facility, $facilityId, $requestedSlot, $ignoreBorrowingId)) > 0;
     }
 
-    /**
-     * Memastikan tidak ada jadwal bentrok; melempar ScheduleConflictException lengkap dengan alternatif.
-     * Pertemuan 11: Exception Handling.
-     */
     public function ensureNoConflict(
         CampusFacility $facility,
         int $facilityId,
@@ -65,17 +66,51 @@ class ScheduleConflictChecker implements ConflictCheckerInterface
         $bufferMinutes = $facility->calculateSetupBufferMinutes();
         $conflicts = [];
 
-        foreach ($this->inMemoryBookings[$facilityId] ?? [] as $booking) {
-            if ($ignoreBorrowingId !== null && ($booking['id'] ?? null) === $ignoreBorrowingId) {
-                continue;
+        if ($this->inMemoryBookings !== null) {
+            foreach ($this->inMemoryBookings[$facilityId] ?? [] as $booking) {
+                if ($ignoreBorrowingId !== null && ($booking['id'] ?? null) === $ignoreBorrowingId) {
+                    continue;
+                }
+
+                $existingSlot = new TimeSlot($booking['start_datetime'], $booking['end_datetime']);
+                if ($requestedSlot->overlapsWith($existingSlot, $bufferMinutes)) {
+                    $conflicts[] = [
+                        'id' => $booking['id'] ?? null,
+                        'booking_code' => $booking['booking_code'] ?? '-',
+                        'event_title' => $booking['event_title'] ?? 'Kegiatan Terjadwal',
+                        'organization' => $booking['organization'] ?? '-',
+                        'status' => $booking['status'] ?? 'approved',
+                        'time_range' => $existingSlot->formatRange(),
+                        'buffer_minutes' => $bufferMinutes,
+                    ];
+                }
             }
 
-            $existingSlot = new TimeSlot($booking['start_datetime'], $booking['end_datetime']);
+            return $conflicts;
+        }
+
+        $windowStart = $requestedSlot->getStart()->modify("-{$bufferMinutes} minutes")->modify('-1 day');
+        $windowEnd = $requestedSlot->getEnd()->modify("+{$bufferMinutes} minutes")->modify('+1 day');
+
+        $existingBookings = Borrowing::query()
+            ->with('organization')
+            ->where('facility_id', $facilityId)
+            ->whereIn('status', ['pending', 'approved'])
+            ->when($ignoreBorrowingId !== null, fn ($q) => $q->where('id', '!=', $ignoreBorrowingId))
+            ->where('end_datetime', '>=', $windowStart->format('Y-m-d H:i:s'))
+            ->where('start_datetime', '<=', $windowEnd->format('Y-m-d H:i:s'))
+            ->orderBy('start_datetime')
+            ->get();
+
+        foreach ($existingBookings as $booking) {
+            $existingSlot = $booking->toTimeSlot();
             if ($requestedSlot->overlapsWith($existingSlot, $bufferMinutes)) {
                 $conflicts[] = [
-                    'id' => $booking['id'] ?? null,
-                    'booking_code' => $booking['booking_code'] ?? '-',
-                    'event_title' => $booking['event_title'] ?? 'Kegiatan Terjadwal',
+                    'id' => $booking->id,
+                    'booking_code' => $booking->booking_code,
+                    'event_title' => $booking->event_title,
+                    'organization' => $booking->organization?->name ?? '-',
+                    'status' => $booking->status,
                     'time_range' => $existingSlot->formatRange(),
                     'buffer_minutes' => $bufferMinutes,
                 ];
@@ -92,9 +127,10 @@ class ScheduleConflictChecker implements ConflictCheckerInterface
         int $maxSuggestions = 3
     ): array {
         $suggestions = [];
+        $policy = BorrowingPolicy::defaultCampusPolicy();
         $durationMinutes = $requestedSlot->getDurationMinutes();
-        $dayStart = $requestedSlot->getStart()->setTime(7, 0);
-        $dayEnd = $requestedSlot->getStart()->setTime(21, 0);
+        $dayStart = $requestedSlot->getStart()->setTime($policy->getCampusOpenHour(), 0);
+        $dayEnd = $requestedSlot->getStart()->setTime($policy->getCampusCloseHour(), 0);
 
         $cursor = $dayStart;
         while ($cursor->modify("+{$durationMinutes} minutes") <= $dayEnd) {
@@ -123,6 +159,45 @@ class ScheduleConflictChecker implements ConflictCheckerInterface
         TimeSlot $requestedSlot,
         int $maxSuggestions = 3
     ): array {
-        return [];
+        if ($this->inMemoryBookings !== null) {
+            return [];
+        }
+
+        $candidates = Facility::query()
+            ->with('building')
+            ->where('id', '!=', $excludedFacilityId)
+            ->where('status', 'available')
+            ->where('capacity', '>=', max(1, $participants))
+            ->orderBy('capacity')
+            ->get();
+
+        $alternatives = [];
+
+        foreach ($candidates as $facilityModel) {
+            try {
+                $domainFacility = $facilityModel->toDomainObject();
+                $domainFacility->validateBorrowingRules($participants, $requestedSlot);
+
+                if (! $this->hasConflict($domainFacility, $facilityModel->id, $requestedSlot)) {
+                    $alternatives[] = [
+                        'id' => $facilityModel->id,
+                        'code' => $facilityModel->code,
+                        'name' => $facilityModel->name,
+                        'building' => $facilityModel->building?->name ?? '-',
+                        'capacity' => $facilityModel->capacity,
+                        'type_label' => $domainFacility->getCategoryLabel(),
+                        'buffer_minutes' => $domainFacility->calculateSetupBufferMinutes(),
+                    ];
+
+                    if (count($alternatives) >= $maxSuggestions) {
+                        break;
+                    }
+                }
+            } catch (BorrowingDomainException) {
+                continue;
+            }
+        }
+
+        return $alternatives;
     }
 }
