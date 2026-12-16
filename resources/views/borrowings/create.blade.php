@@ -2,7 +2,6 @@
 
 @section('title', 'Ajukan Peminjaman — SIMPRU Kampus')
 @section('header', 'Formulir Pengajuan Peminjaman Ruang')
-@section('subheader', 'Validasi otomatis aturan PBO & deteksi bentrok jadwal berbasis buffer persiapan')
 
 @section('content')
 @if (session('conflict_alert'))

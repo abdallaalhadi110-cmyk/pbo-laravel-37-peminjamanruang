@@ -6,8 +6,25 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Skala huruf yang lebih besar, jelas, dan seragam (minim ketimpangan ukuran) */
+    --text-xs: 0.875rem;
+    --text-xs--line-height: 1.45;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.5;
+    --text-base: 1rem;
+    --text-base--line-height: 1.55;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: 1.4;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: 1.35;
+    --text-2xl: 1.375rem;
+    --text-2xl--line-height: 1.3;
+    --text-3xl: 1.5rem;
+    --text-3xl--line-height: 1.25;
 }
 
 /* ==========================================================
@@ -21,7 +38,7 @@
     --dv-border: #d5dde8;
     --dv-edge-neutral: #bcc7d6;
     --dv-text: #1e293b;
-    --dv-muted: #5c6b7f;
+    --dv-muted: #475569;
 
     /* Warna Utama: Biru Akademik */
     --dv-primary: #2271bd;
@@ -45,7 +62,7 @@
     --dv-grad-3: #5b52c9;
     --dv-grad-4: #334155;
 
-    --dv-sidebar-w: 265px;
+    --dv-sidebar-w: 272px;
     --dv-sidebar-collapsed: 78px;
     --dv-shadow: 0 3px 0 #bcc7d6;
 }
@@ -56,10 +73,36 @@
 
 html,
 body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
     background-color: var(--dv-bg);
     color: var(--dv-text);
     margin: 0;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Keterbacaan tinggi untuk seluruh form input, label, angka, dan teks non-interaktif */
+input,
+select,
+textarea {
+    font-family: var(--font-sans);
+    font-size: 15px !important;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+label {
+    font-size: 14px;
+    color: #1e293b;
 }
 
 /* Layout */
@@ -95,7 +138,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 72px;
+    min-height: 70px;
     border-bottom: 1px solid var(--dv-border);
 }
 
@@ -122,16 +165,10 @@ body {
 
 .dv-brand-text strong {
     display: block;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.25;
     color: var(--dv-text);
-}
-
-.dv-brand-text span {
-    display: block;
-    font-size: 11px;
-    color: var(--dv-muted);
 }
 
 .dv-wrapper.sidebar-collapsed .dv-brand-text,
@@ -150,12 +187,12 @@ body {
 }
 
 .dv-nav-section {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: var(--dv-muted);
-    padding: 12px 12px 6px;
+    padding: 14px 12px 6px;
 }
 
 .dv-nav-btn {
@@ -163,9 +200,9 @@ body {
     border: 1px solid transparent;
     background: transparent;
     color: var(--dv-text);
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
-    padding: 9px 11px;
+    padding: 10px 11px;
     border-radius: 11px;
     display: flex;
     align-items: center;
@@ -178,8 +215,8 @@ body {
 }
 
 .dv-nav-btn .dv-nav-code {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     background: var(--dv-bg-soft);
     color: var(--dv-muted);
@@ -227,14 +264,14 @@ body {
 }
 
 .dv-avatar {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: var(--dv-primary);
     border: 1px solid var(--dv-primary-edge);
     color: #ffffff;
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -258,16 +295,16 @@ body {
 
 /* Top Navbar (Floating Pill) */
 .dv-topbar {
-    min-height: 58px;
+    min-height: 60px;
     margin: 12px 16px 0;
     background: var(--dv-surface);
     border: 1px solid var(--dv-border);
     border-radius: 999px;
-    padding: 8px 14px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     position: sticky;
     top: 12px;
     z-index: 30;
@@ -275,8 +312,8 @@ body {
 }
 
 .dv-icon-circle {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid var(--dv-border);
     background: var(--dv-bg-soft);
@@ -302,8 +339,8 @@ body {
 }
 
 .dv-pill-group {
-    height: 38px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 14px;
     border-radius: 999px;
     border: 1px solid var(--dv-border);
     background: var(--dv-bg-soft);
@@ -311,23 +348,23 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--dv-text);
 }
 
 .dv-status-dot {
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #10b981;
     display: inline-block;
 }
 
 .dv-topbar-cta {
-    height: 38px;
+    height: 40px;
     border-radius: 999px !important;
-    padding: 0 16px !important;
+    padding: 0 18px !important;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -337,14 +374,14 @@ body {
 
 .dv-search-top {
     position: relative;
-    max-width: 300px;
+    max-width: 320px;
     width: 100%;
     align-items: center;
 }
 
 .dv-search-top .dv-search-icon {
     position: absolute;
-    left: 12px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--dv-muted);
@@ -355,10 +392,10 @@ body {
     background: var(--dv-bg-soft);
     border: 1px solid var(--dv-border);
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 14px !important;
     color: var(--dv-text);
-    padding: 7px 14px 7px 34px;
-    height: 38px;
+    padding: 8px 16px 8px 38px;
+    height: 40px;
     width: 100%;
     outline: none;
 }
@@ -392,13 +429,13 @@ body {
 }
 
 .dv-card-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     margin: 0;
     color: var(--dv-text);
 }
 
-/* 4 Matte 3D Metric Cards */
+/* 4 Matte 3D Metric Cards (ukuran seimbang agar tidak terlalu kontras) */
 .dv-kpi-card {
     border-radius: 16px;
     padding: 18px 20px;
@@ -446,26 +483,26 @@ body {
 .dv-kpi-4 .dv-kpi-delta { background: #1e293b; border: 1px solid #0f172a; }
 
 .dv-kpi-label {
-    font-size: 11.5px;
+    font-size: 13.5px;
     font-weight: 700;
-    opacity: 0.92;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    opacity: 0.95;
+    letter-spacing: 0.02em;
 }
 
 .dv-kpi-value {
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 800;
-    line-height: 1.15;
-    margin: 6px 0 4px;
+    line-height: 1.25;
+    margin: 6px 0 8px;
+    font-variant-numeric: tabular-nums;
 }
 
 .dv-kpi-delta {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 600;
     color: #ffffff;
     display: inline-block;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: 999px;
 }
 
@@ -478,9 +515,9 @@ body {
     border: 1px solid var(--dv-primary-edge);
     color: #ffffff;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14.5px;
     border-radius: 10px;
-    padding: 8px 16px;
+    padding: 9px 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -507,9 +544,9 @@ body {
     border: 1px solid var(--dv-save-edge);
     color: #ffffff;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14.5px;
     border-radius: 10px;
-    padding: 8px 16px;
+    padding: 9px 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -536,9 +573,9 @@ body {
     border: 1px solid var(--dv-danger-edge);
     color: #ffffff;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14.5px;
     border-radius: 10px;
-    padding: 8px 16px;
+    padding: 9px 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -565,9 +602,9 @@ body {
     border: 1px solid var(--dv-border);
     color: var(--dv-text);
     font-weight: 600;
-    font-size: 12.5px;
+    font-size: 14px;
     border-radius: 10px;
-    padding: 7px 13px;
+    padding: 8px 15px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -591,8 +628,8 @@ body {
 }
 
 .btn-sm-dv {
-    padding: 5px 11px;
-    font-size: 12px;
+    padding: 6px 13px;
+    font-size: 13.5px;
     border-radius: 8px;
     box-shadow: 0 3px 0 var(--dv-edge-neutral);
 }
@@ -612,25 +649,25 @@ body {
 /* Table & Badges */
 .dv-table {
     width: 100%;
-    font-size: 13px;
+    font-size: 14.5px;
     border-collapse: collapse;
     margin-bottom: 0;
 }
 
 .dv-table thead th {
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--dv-muted);
     border-bottom: 1px solid var(--dv-border);
     background: transparent;
-    padding: 10px 12px;
+    padding: 12px;
 }
 
 .dv-table tbody td {
     vertical-align: middle;
-    padding: 12px;
+    padding: 13px 12px;
     border-bottom: 1px solid var(--dv-border);
     color: var(--dv-text);
 }
@@ -645,9 +682,9 @@ body {
 
 .dv-badge {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 

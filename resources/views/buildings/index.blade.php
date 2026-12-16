@@ -2,7 +2,6 @@
 
 @section('title', 'Gedung Kampus — SIMPRU Kampus')
 @section('header', 'Daftar Gedung Kampus')
-@section('subheader', 'Manajemen gedung tempat ruang seminar dan laboratorium berada')
 
 @section('actions')
     @if (auth()->user()->isAdmin())

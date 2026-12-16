@@ -2,7 +2,6 @@
 
 @section('title', 'Organisasi Peminjam — SIMPRU Kampus')
 @section('header', 'Daftar Organisasi Peminjam')
-@section('subheader', 'Himpunan, UKM, BEM, dan unit kemahasiswaan terdaftar')
 
 @section('actions')
     @if (auth()->user()->isAdmin())

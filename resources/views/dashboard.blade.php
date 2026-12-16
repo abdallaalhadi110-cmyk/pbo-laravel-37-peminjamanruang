@@ -2,7 +2,6 @@
 
 @section('title', 'Dashboard — SIMPRU Kampus')
 @section('header', 'Dashboard Peminjaman Ruang & Fasilitas')
-@section('subheader', auth()->user()->isAdmin() ? 'Ringkasan operasional fasilitas seluruh kampus' : 'Ringkasan aktivitas peminjaman organisasi Anda')
 
 @section('content')
 {{-- 4 Matte 3D KPI Cards --}}
@@ -35,10 +34,7 @@
 @if (auth()->user()->isAdmin() && $pendingApprovals->isNotEmpty())
     <div class="dv-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <h2 class="dv-card-title">Antrean Persetujuan Admin</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pengajuan berikut menunggu verifikasi dan penerbitan Surat Izin.</p>
-            </div>
+            <h2 class="dv-card-title">Antrean Persetujuan Admin</h2>
             <a href="{{ route('borrowings.index', ['status' => 'pending']) }}" class="btn-outline-dv btn-sm-dv">
                 Lihat Semua &rarr;
             </a>
@@ -60,11 +56,11 @@
                         <tr>
                             <td>
                                 <div class="font-semibold text-slate-900">{{ $item->event_title }}</div>
-                                <div class="text-xs text-slate-500 font-mono">{{ $item->booking_code }}</div>
+                                <div class="text-xs text-slate-600 font-mono">{{ $item->booking_code }}</div>
                             </td>
-                            <td class="font-medium">{{ $item->organization->code }}</td>
-                            <td>{{ $item->facility->name }}</td>
-                            <td class="text-xs text-slate-600">
+                            <td class="font-semibold text-slate-800">{{ $item->organization->code }}</td>
+                            <td class="text-slate-800">{{ $item->facility->name }}</td>
+                            <td class="text-xs text-slate-700 font-medium">
                                 {{ $item->start_datetime->format('d/m/Y H:i') }} - {{ $item->end_datetime->format('H:i') }}
                             </td>
                             <td class="text-right">
@@ -93,8 +89,8 @@
                         <a href="{{ route('borrowings.show', $borrowing) }}" class="font-semibold text-slate-900 hover:text-blue-700 block truncate">
                             {{ $borrowing->event_title }}
                         </a>
-                        <div class="text-xs text-slate-500 mt-0.5">
-                            <span class="font-mono">{{ $borrowing->booking_code }}</span> &bull;
+                        <div class="text-xs text-slate-600 mt-1">
+                            <span class="font-mono font-semibold">{{ $borrowing->booking_code }}</span> &bull;
                             {{ $borrowing->facility->name }} &bull;
                             {{ $borrowing->start_datetime->format('d M Y, H:i') }}
                         </div>
@@ -109,7 +105,7 @@
                     </div>
                 </div>
             @empty
-                <div class="py-6 text-center text-sm text-slate-500">Belum ada riwayat peminjaman.</div>
+                <div class="py-6 text-center text-sm text-slate-600">Belum ada riwayat peminjaman.</div>
             @endforelse
         </div>
     </div>
@@ -123,14 +119,14 @@
             <div class="divide-y divide-slate-200">
                 @forelse ($upcomingSchedule as $sched)
                     <div class="py-3 text-sm">
-                        <div class="font-semibold text-slate-800">{{ $sched->facility->name }}</div>
-                        <div class="text-xs text-slate-600">{{ $sched->event_title }} ({{ $sched->organization->code }})</div>
+                        <div class="font-semibold text-slate-900">{{ $sched->facility->name }}</div>
+                        <div class="text-xs text-slate-700 mt-0.5">{{ $sched->event_title }} ({{ $sched->organization->code }})</div>
                         <div class="text-xs text-blue-700 font-semibold mt-1">
                             {{ $sched->start_datetime->format('d M Y H:i') }} - {{ $sched->end_datetime->format('H:i') }}
                         </div>
                     </div>
                 @empty
-                    <div class="py-5 text-center text-xs text-slate-500">Tidak ada jadwal mendatang.</div>
+                    <div class="py-5 text-center text-xs text-slate-600">Tidak ada jadwal mendatang.</div>
                 @endforelse
             </div>
         </div>
@@ -144,12 +140,12 @@
                 @foreach ($highlightedFacilities as $fac)
                     <a href="{{ route('facilities.show', $fac) }}" class="block py-3 hover:bg-slate-50 rounded-lg px-2 -mx-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-sm font-semibold text-slate-800">{{ $fac->name }}</span>
+                            <span class="text-sm font-semibold text-slate-900">{{ $fac->name }}</span>
                             <span class="dv-badge {{ $fac->status === 'available' ? 'dv-badge-approved' : 'dv-badge-rejected' }}">
                                 {{ $fac->status === 'available' ? 'Tersedia' : 'Maintenance' }}
                             </span>
                         </div>
-                        <div class="text-xs text-slate-500 mt-0.5">
+                        <div class="text-xs text-slate-600 mt-1">
                             {{ $fac->building->name }} &bull; Kapasitas {{ $fac->capacity }} orang
                         </div>
                     </a>

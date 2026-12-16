@@ -2,7 +2,6 @@
 
 @section('title', 'Peminjaman Ruang — SIMPRU Kampus')
 @section('header', 'Daftar Peminjaman Ruang & Fasilitas')
-@section('subheader', auth()->user()->isAdmin() ? 'Kelola seluruh pengajuan peminjaman organisasi kampus' : 'Pantau status pengajuan peminjaman organisasi Anda')
 
 @section('actions')
     <a href="{{ route('borrowings.create') }}" class="btn-save-dv">

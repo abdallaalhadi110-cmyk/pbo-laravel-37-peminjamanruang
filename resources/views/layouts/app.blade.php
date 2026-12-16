@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'SIMPRU Kampus') — Peminjaman Ruang &amp; Fasilitas Kampus</title>
+    <title>@yield('title', 'SIMPRU Kampus')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="antialiased">
@@ -16,7 +16,6 @@
                 <div class="dv-brand-mark">SK</div>
                 <div class="dv-brand-text">
                     <strong>SIMPRU Kampus</strong>
-                    <span>Manajemen Ruang &amp; Lab</span>
                 </div>
             </div>
 
@@ -28,7 +27,7 @@
                     <span class="dv-nav-text">Dashboard</span>
                 </a>
 
-                <div class="dv-nav-section">Master Data Kampus</div>
+                <div class="dv-nav-section">Master Data</div>
 
                 <a href="{{ route('buildings.index') }}" class="dv-nav-btn {{ request()->routeIs('buildings.*') ? 'active' : '' }}">
                     <span class="dv-nav-code">
@@ -51,7 +50,7 @@
                     <span class="dv-nav-text">Organisasi Peminjam</span>
                 </a>
 
-                <div class="dv-nav-section">Operasional &amp; Layanan</div>
+                <div class="dv-nav-section">Operasional</div>
 
                 <a href="{{ route('borrowings.index') }}" class="dv-nav-btn {{ request()->routeIs('borrowings.*') ? 'active' : '' }}">
                     <span class="dv-nav-code">
@@ -80,14 +79,14 @@
                     <div class="dv-profile-box mb-2.5">
                         <div class="dv-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</div>
                         <div class="dv-profile-meta min-w-0 flex-1">
-                            <p class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name }}</p>
-                            <p class="text-[11px] text-slate-500 truncate">{{ auth()->user()->email }}</p>
+                            <p class="text-sm font-bold text-slate-900 truncate">{{ auth()->user()->name }}</p>
+                            <p class="text-xs text-slate-600 truncate">{{ auth()->user()->email }}</p>
                         </div>
                     </div>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button type="submit" class="btn-danger-dv btn-sm-dv w-full">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                             <span class="dv-logout-text">Keluar (Logout)</span>
                         </button>
                     </form>
@@ -105,16 +104,13 @@
                     </button>
 
                     <div class="min-w-0 hidden sm:block">
-                        <div class="text-sm font-extrabold text-slate-900 truncate">@yield('header', 'Dashboard')</div>
-                        @hasSection('subheader')
-                            <div class="text-[11px] text-slate-500 truncate">@yield('subheader')</div>
-                        @endif
+                        <div class="text-base font-extrabold text-slate-900 truncate">@yield('header', 'Dashboard')</div>
                     </div>
                 </div>
 
                 <form method="GET" action="{{ route('facilities.index') }}" class="dv-search-top hidden md:flex">
                     <span class="dv-search-icon">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </span>
                     <input type="text" name="search" placeholder="Cari ruang seminar / lab...">
                 </form>
@@ -134,26 +130,27 @@
             </header>
 
             <main class="dv-content max-w-7xl w-full mx-auto space-y-6">
-                <div class="no-print flex flex-wrap items-center justify-between gap-3">
-                    <div class="sm:hidden">
+                @hasSection('actions')
+                    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+                        <h1 class="text-lg font-extrabold text-slate-900 sm:hidden">@yield('header', 'Dashboard')</h1>
+                        <div class="flex flex-wrap items-center gap-2 ml-auto">
+                            @yield('actions')
+                        </div>
+                    </div>
+                @else
+                    <div class="no-print sm:hidden">
                         <h1 class="text-lg font-extrabold text-slate-900">@yield('header', 'Dashboard')</h1>
-                        @hasSection('subheader')
-                            <p class="text-xs text-slate-500">@yield('subheader')</p>
-                        @endif
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 ml-auto">
-                        @yield('actions')
-                    </div>
-                </div>
+                @endif
 
                 @if (session('success'))
-                    <div class="no-print rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                    <div class="no-print rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
                         <strong class="font-semibold">Berhasil:</strong> {{ session('success') }}
                     </div>
                 @endif
 
                 @if (session('error'))
-                    <div class="no-print rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                    <div class="no-print rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
                         <strong class="font-semibold">Perhatian:</strong> {{ session('error') }}
                     </div>
                 @endif
@@ -167,7 +164,7 @@
                 @endif
 
                 @if ($errors->any())
-                    <div class="no-print rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    <div class="no-print rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                         <div class="font-semibold mb-1">Terdapat kesalahan input:</div>
                         <ul class="list-disc list-inside space-y-0.5">
                             @foreach ($errors->all() as $err)

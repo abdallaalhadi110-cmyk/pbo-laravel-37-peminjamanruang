@@ -2,7 +2,6 @@
 
 @section('title', 'Surat Izin Peminjaman — SIMPRU Kampus')
 @section('header', 'Daftar Surat Izin Peminjaman Resmi')
-@section('subheader', 'Dokumen izin penggunaan ruang yang telah disetujui beserta verifikasi QR')
 
 @section('content')
 <form method="GET" action="{{ route('permits.index') }}" class="dv-card flex flex-wrap gap-3 items-end">

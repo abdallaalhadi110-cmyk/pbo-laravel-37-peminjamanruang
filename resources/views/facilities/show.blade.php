@@ -2,7 +2,6 @@
 
 @section('title', $facility->name . ' — SIMPRU Kampus')
 @section('header', '[' . $facility->code . '] ' . $facility->name)
-@section('subheader', $domainFacility->getCategoryLabel() . ' • ' . $facility->building->name . ' (Lantai ' . $facility->floor . ')')
 
 @section('actions')
     @if ($facility->status === 'available')
@@ -23,24 +22,27 @@
                 </span>
             </div>
 
-            <p class="text-sm text-slate-600">{{ $facility->description }}</p>
+            <p class="text-sm text-slate-700">{{ $domainFacility->getCategoryLabel() }} &bull; {{ $facility->building->name }} (Lantai {{ $facility->floor }})</p>
+            @if ($facility->description)
+                <p class="text-sm text-slate-700">{{ $facility->description }}</p>
+            @endif
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-                <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
-                    <div class="text-xs text-slate-400">Kapasitas</div>
-                    <div class="font-bold text-slate-900">{{ $facility->capacity }} orang</div>
+                <div class="rounded-lg bg-slate-50 p-3 border border-slate-200">
+                    <div class="text-xs text-slate-600 font-semibold">Kapasitas</div>
+                    <div class="font-bold text-slate-900 mt-0.5">{{ $facility->capacity }} orang</div>
                 </div>
-                <div class="rounded-lg bg-blue-50/50 p-3 border border-blue-100">
-                    <div class="text-xs text-slate-500">Buffer Persiapan</div>
-                    <div class="font-bold text-blue-700">{{ $domainFacility->calculateSetupBufferMinutes() }} menit</div>
+                <div class="rounded-lg bg-blue-50/50 p-3 border border-blue-200">
+                    <div class="text-xs text-slate-700 font-semibold">Buffer Persiapan</div>
+                    <div class="font-bold text-blue-700 mt-0.5">{{ $domainFacility->calculateSetupBufferMinutes() }} menit</div>
                 </div>
-                <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
-                    <div class="text-xs text-slate-400">Biaya/Jam</div>
-                    <div class="font-bold text-slate-900">Rp {{ number_format($facility->hourly_operational_cost, 0, ',', '.') }}</div>
+                <div class="rounded-lg bg-slate-50 p-3 border border-slate-200">
+                    <div class="text-xs text-slate-600 font-semibold">Biaya/Jam</div>
+                    <div class="font-bold text-slate-900 mt-0.5">Rp {{ number_format($facility->hourly_operational_cost, 0, ',', '.') }}</div>
                 </div>
-                <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
-                    <div class="text-xs text-slate-400">Kelas Domain</div>
-                    <div class="font-mono text-xs font-bold text-slate-800 mt-1">{{ class_basename($domainFacility) }}</div>
+                <div class="rounded-lg bg-slate-50 p-3 border border-slate-200">
+                    <div class="text-xs text-slate-600 font-semibold">Kelas Domain</div>
+                    <div class="font-mono text-xs font-bold text-slate-900 mt-0.5">{{ class_basename($domainFacility) }}</div>
                 </div>
             </div>
         </div>
@@ -61,7 +63,6 @@
     <div class="dv-card p-0 overflow-hidden h-fit">
         <div class="px-5 py-4 border-b border-slate-200">
             <h2 class="font-bold text-slate-900">Jadwal Terpakai / Mendatang</h2>
-            <p class="text-xs text-slate-500">Sistem menerapkan buffer {{ $domainFacility->calculateSetupBufferMinutes() }} menit sebelum &amp; sesudah jadwal berikut.</p>
         </div>
         <div class="divide-y divide-slate-100">
             @forelse ($facility->borrowings as $booking)

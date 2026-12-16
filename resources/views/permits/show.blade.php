@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $permitLetter->permit_number . ' — Surat Izin Resmi')
-@section('header', 'Surat Izin Peminjaman Fasilitas Kampus')
-@section('subheader', 'Nomor: ' . $permitLetter->permit_number)
+@section('header', 'Surat Izin Peminjaman: ' . $permitLetter->permit_number)
 
 @section('actions')
     <button type="button" onclick="window.print()" class="btn-primary-dv">
@@ -104,9 +103,9 @@
                 {!! $qrSvg !!}
             </div>
             <div class="text-xs text-slate-600 max-w-xs space-y-1">
-                <div class="font-bold text-slate-800 uppercase">Verifikasi Keaslian Digital</div>
+                <div class="font-bold text-slate-900 uppercase">Verifikasi Keaslian Digital</div>
                 <p>Pindai QR Code ini untuk memvalidasi keaslian surat izin melalui portal kampus.</p>
-                <div class="font-mono text-[10px] text-slate-400 break-all">{{ substr($permitLetter->verification_token, 0, 24) }}...</div>
+                <div class="font-mono text-xs text-slate-600 break-all">{{ substr($permitLetter->verification_token, 0, 24) }}...</div>
             </div>
         </div>
 

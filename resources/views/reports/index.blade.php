@@ -2,7 +2,6 @@
 
 @section('title', 'Laporan Rekapitulasi — SIMPRU Kampus')
 @section('header', 'Laporan Rekapitulasi Peminjaman Fasilitas')
-@section('subheader', 'Analisis utilisasi ruang seminar, laboratorium, dan aktivitas organisasi')
 
 @section('actions')
     <a href="{{ route('reports.export-csv', request()->query()) }}" class="btn-save-dv">

@@ -2,7 +2,6 @@
 
 @section('title', $building->name . ' — SIMPRU Kampus')
 @section('header', '[' . $building->code . '] ' . $building->name)
-@section('subheader', $building->area_zone . ' • ' . $building->floor_count . ' Lantai')
 
 @section('actions')
     <a href="{{ route('buildings.index') }}" class="btn-outline-dv">Kembali</a>
@@ -10,8 +9,11 @@
 
 @section('content')
 <div class="dv-card">
-    <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-2">Informasi Gedung</h2>
-    <p class="text-sm text-slate-600">{{ $building->description ?: 'Tidak ada catatan tambahan.' }}</p>
+    <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-2">Informasi Gedung</h2>
+    <p class="text-sm text-slate-700">{{ $building->area_zone }} &bull; {{ $building->floor_count }} Lantai</p>
+    @if ($building->description)
+        <p class="text-sm text-slate-700 mt-1">{{ $building->description }}</p>
+    @endif
 </div>
 
 <div class="dv-card p-0 overflow-hidden">

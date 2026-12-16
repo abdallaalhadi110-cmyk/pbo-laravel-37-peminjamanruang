@@ -2,7 +2,6 @@
 
 @section('title', $borrowing->booking_code . ' — SIMPRU Kampus')
 @section('header', 'Detail Peminjaman: ' . $borrowing->booking_code)
-@section('subheader', $borrowing->event_title)
 
 @section('actions')
     @if ($borrowing->permitLetter)
@@ -26,43 +25,43 @@
 
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Organisasi Peminjam</dt>
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Nama Kegiatan</dt>
+                    <dd class="font-bold text-slate-900 mt-0.5">{{ $borrowing->event_title }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Organisasi Peminjam</dt>
                     <dd class="font-semibold text-slate-900 mt-0.5">[{{ $borrowing->organization->code }}] {{ $borrowing->organization->name }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Penanggung Jawab</dt>
-                    <dd class="font-medium text-slate-800 mt-0.5">{{ $borrowing->user->name }}</dd>
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Penanggung Jawab</dt>
+                    <dd class="font-semibold text-slate-800 mt-0.5">{{ $borrowing->user->name }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Fasilitas &amp; Gedung</dt>
-                    <dd class="font-semibold text-indigo-700 mt-0.5">
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Fasilitas &amp; Gedung</dt>
+                    <dd class="font-semibold text-blue-700 mt-0.5">
                         <a href="{{ route('facilities.show', $borrowing->facility) }}" class="hover:underline">
                             [{{ $borrowing->facility->code }}] {{ $borrowing->facility->name }}
                         </a>
-                        <div class="text-xs text-slate-500 font-normal">{{ $borrowing->facility->building->name }} &bull; {{ $domainFacility->getCategoryLabel() }}</div>
+                        <div class="text-xs text-slate-600 font-normal">{{ $borrowing->facility->building->name }} &bull; {{ $domainFacility->getCategoryLabel() }}</div>
                     </dd>
                 </div>
                 <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Waktu Peminjaman</dt>
-                    <dd class="font-semibold text-slate-800 mt-0.5">
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Waktu Peminjaman</dt>
+                    <dd class="font-semibold text-slate-900 mt-0.5">
                         {{ $borrowing->start_datetime->format('d M Y, H:i') }} - {{ $borrowing->end_datetime->format('H:i') }} WIB
-                        <div class="text-xs text-slate-500 font-normal">Buffer persiapan: {{ $borrowing->buffer_minutes }} menit</div>
+                        <div class="text-xs text-slate-600 font-normal">Buffer persiapan: {{ $borrowing->buffer_minutes }} menit</div>
                     </dd>
                 </div>
                 <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Jumlah Peserta</dt>
-                    <dd class="font-semibold text-slate-800 mt-0.5">{{ $borrowing->participant_count }} orang</dd>
-                </div>
-                <div>
-                    <dt class="text-xs text-slate-400 font-semibold uppercase">Estimasi Biaya Operasional</dt>
-                    <dd class="font-bold text-slate-900 mt-0.5">Rp {{ number_format($borrowing->estimated_fee, 0, ',', '.') }}</dd>
+                    <dt class="text-xs text-slate-600 font-bold uppercase">Jumlah Peserta &amp; Estimasi Biaya</dt>
+                    <dd class="font-bold text-slate-900 mt-0.5">{{ $borrowing->participant_count }} orang &bull; Rp {{ number_format($borrowing->estimated_fee, 0, ',', '.') }}</dd>
                 </div>
             </dl>
 
             @if ($borrowing->event_description)
-                <div class="pt-3 border-t border-slate-100 text-sm">
-                    <div class="text-xs text-slate-400 font-semibold uppercase mb-1">Deskripsi Kegiatan</div>
-                    <p class="text-slate-700">{{ $borrowing->event_description }}</p>
+                <div class="pt-3 border-t border-slate-200 text-sm">
+                    <div class="text-xs text-slate-600 font-bold uppercase mb-1">Deskripsi Kegiatan</div>
+                    <p class="text-slate-800">{{ $borrowing->event_description }}</p>
                 </div>
             @endif
 

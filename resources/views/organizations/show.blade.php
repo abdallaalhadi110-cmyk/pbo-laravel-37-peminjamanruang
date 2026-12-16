@@ -2,25 +2,28 @@
 
 @section('title', $organization->name . ' — SIMPRU Kampus')
 @section('header', '[' . $organization->code . '] ' . $organization->name)
-@section('subheader', $organization->category . ' • Pembina: ' . $organization->advisor_name)
 
 @section('actions')
     <a href="{{ route('organizations.index') }}" class="btn-outline-dv">Kembali</a>
 @endsection
 
 @section('content')
-<div class="dv-card grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+<div class="dv-card grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
     <div>
-        <div class="text-xs text-slate-400 font-semibold uppercase">Email Kontak</div>
-        <div class="font-medium text-slate-800 mt-1">{{ $organization->contact_email }}</div>
+        <div class="text-xs text-slate-600 font-bold uppercase">Kategori &amp; Pembina</div>
+        <div class="font-semibold text-slate-900 mt-1">{{ $organization->category }} &bull; {{ $organization->advisor_name }}</div>
     </div>
     <div>
-        <div class="text-xs text-slate-400 font-semibold uppercase">Nomor Telepon</div>
-        <div class="font-medium text-slate-800 mt-1">{{ $organization->contact_phone }}</div>
+        <div class="text-xs text-slate-600 font-bold uppercase">Email Kontak</div>
+        <div class="font-semibold text-slate-900 mt-1">{{ $organization->contact_email }}</div>
     </div>
     <div>
-        <div class="text-xs text-slate-400 font-semibold uppercase">Status Verifikasi</div>
-        <div class="mt-1 font-semibold {{ $organization->is_verified ? 'text-emerald-700' : 'text-amber-700' }}">
+        <div class="text-xs text-slate-600 font-bold uppercase">Nomor Telepon</div>
+        <div class="font-semibold text-slate-900 mt-1">{{ $organization->contact_phone }}</div>
+    </div>
+    <div>
+        <div class="text-xs text-slate-600 font-bold uppercase">Status Verifikasi</div>
+        <div class="mt-1 font-bold {{ $organization->is_verified ? 'text-emerald-700' : 'text-amber-700' }}">
             {{ $organization->is_verified ? 'Terverifikasi Aktif' : 'Menunggu Verifikasi' }}
         </div>
     </div>

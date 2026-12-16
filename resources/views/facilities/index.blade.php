@@ -2,7 +2,6 @@
 
 @section('title', 'Ruang & Lab — SIMPRU Kampus')
 @section('header', 'Daftar Ruang Seminar & Laboratorium')
-@section('subheader', 'Penjelajahan fasilitas dengan filter kapasitas, jenis ruang polimorfik, dan ketersediaan')
 
 @section('actions')
     @if (auth()->user()->isAdmin())
@@ -76,16 +75,16 @@
 
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-center">
                     <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
-                        <div class="text-[11px] text-slate-500">Kapasitas</div>
+                        <div class="text-xs text-slate-600 font-semibold">Kapasitas</div>
                         <div class="text-sm font-bold text-slate-900">{{ $facility->capacity }}</div>
                     </div>
                     <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
-                        <div class="text-[11px] text-slate-500">Buffer OOP</div>
+                        <div class="text-xs text-slate-600 font-semibold">Buffer OOP</div>
                         <div class="text-sm font-bold text-blue-700">{{ $domainObj->calculateSetupBufferMinutes() }} mnt</div>
                     </div>
                     <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
-                        <div class="text-[11px] text-slate-500">Biaya/Jam</div>
-                        <div class="text-xs font-bold text-slate-900">{{ number_format($facility->hourly_operational_cost / 1000, 0) }}rb</div>
+                        <div class="text-xs text-slate-600 font-semibold">Biaya/Jam</div>
+                        <div class="text-sm font-bold text-slate-900">{{ number_format($facility->hourly_operational_cost / 1000, 0) }}rb</div>
                     </div>
                 </div>
             </div>
