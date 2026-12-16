@@ -5,54 +5,50 @@ namespace App\Domain\Facilities;
 use InvalidArgumentException;
 
 /**
- * Representasi auditorium kampus dengan atribut terenkapsulasi.
- * Pertemuan 5: Encapsulation.
+ * Child class AuditoriumHall mewarisi CampusFacility (Inheritance).
+ * Pertemuan 6: Inheritance.
  */
-class AuditoriumHall
+class AuditoriumHall extends CampusFacility
 {
-    private string $facilityCode;
-    private string $name;
-    private int $capacity;
     private bool $hasStageAudio;
     private float $stageAreaSqm;
     private int $microphoneCount;
     private int $projectorCount;
 
+    /**
+     * @param  array<string, mixed>  $specifications
+     */
     public function __construct(
         string $facilityCode,
         string $name,
+        string $buildingName,
         int $capacity,
+        int $floor = 1,
+        float $hourlyOperationalCost = 250000.0,
+        string $status = 'available',
+        bool $requiresTechApproval = true,
+        array $specifications = [],
         bool $hasStageAudio = true,
         float $stageAreaSqm = 30.0,
         int $microphoneCount = 4,
         int $projectorCount = 2
     ) {
-        if ($capacity <= 0) {
-            throw new InvalidArgumentException('Kapasitas auditorium harus lebih dari 0.');
-        }
+        parent::__construct(
+            $facilityCode,
+            $name,
+            $buildingName,
+            $capacity,
+            $floor,
+            $hourlyOperationalCost,
+            $status,
+            $requiresTechApproval,
+            $specifications
+        );
 
-        $this->facilityCode = strtoupper(trim($facilityCode));
-        $this->name = trim($name);
-        $this->capacity = $capacity;
         $this->hasStageAudio = $hasStageAudio;
         $this->setStageAreaSqm($stageAreaSqm);
         $this->setMicrophoneCount($microphoneCount);
         $this->setProjectorCount($projectorCount);
-    }
-
-    public function getFacilityCode(): string
-    {
-        return $this->facilityCode;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function getCapacity(): int
-    {
-        return $this->capacity;
     }
 
     public function hasStageAudio(): bool
@@ -106,19 +102,6 @@ class AuditoriumHall
 
     public function getMinimumRecommendedParticipants(): int
     {
-        return (int) ceil($this->capacity * 0.25);
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    public function getAuditoriumChecklist(): array
-    {
-        return [
-            "Sistem Audio Panggung ({$this->microphoneCount} mikrofon nirkabel)",
-            "Proyektor Utama ({$this->projectorCount} unit) & Layar Lebar",
-            'Meja Registrasi & Kursi Tamu VIP',
-            'Pengecekan AC Sentral & Pencahayaan Panggung',
-        ];
+        return (int) ceil($this->getCapacity() * 0.20);
     }
 }

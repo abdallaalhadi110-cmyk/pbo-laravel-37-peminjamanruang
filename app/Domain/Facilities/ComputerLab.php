@@ -5,14 +5,11 @@ namespace App\Domain\Facilities;
 use InvalidArgumentException;
 
 /**
- * Representasi laboratorium komputer kampus dengan enkapsulasi data perangkat.
- * Pertemuan 5: Encapsulation.
+ * Child class ComputerLab mewarisi CampusFacility (Inheritance).
+ * Pertemuan 6: Inheritance.
  */
-class ComputerLab
+class ComputerLab extends CampusFacility
 {
-    private string $facilityCode;
-    private string $name;
-    private int $capacity;
     private int $pcUnitCount;
     private string $osStack;
     private bool $hasProjector;
@@ -22,45 +19,42 @@ class ComputerLab
     private array $installedSoftware;
 
     /**
+     * @param  array<string, mixed>  $specifications
      * @param  array<int, string>  $installedSoftware
      */
     public function __construct(
         string $facilityCode,
         string $name,
+        string $buildingName,
         int $capacity,
+        int $floor = 2,
+        float $hourlyOperationalCost = 150000.0,
+        string $status = 'available',
+        bool $requiresTechApproval = true,
+        array $specifications = [],
         int $pcUnitCount = 40,
         string $osStack = 'Windows 11 / Ubuntu Dual-Boot',
         bool $hasProjector = true,
         bool $hasLocalServer = false,
         array $installedSoftware = ['VS Code', 'XAMPP', 'Git', 'Docker']
     ) {
-        if ($capacity <= 0) {
-            throw new InvalidArgumentException('Kapasitas laboratorium harus lebih dari 0.');
-        }
+        parent::__construct(
+            $facilityCode,
+            $name,
+            $buildingName,
+            $capacity,
+            $floor,
+            $hourlyOperationalCost,
+            $status,
+            $requiresTechApproval,
+            $specifications
+        );
 
-        $this->facilityCode = strtoupper(trim($facilityCode));
-        $this->name = trim($name);
-        $this->capacity = $capacity;
         $this->setPcUnitCount($pcUnitCount);
         $this->osStack = trim($osStack) !== '' ? trim($osStack) : 'Windows 11';
         $this->hasProjector = $hasProjector;
         $this->hasLocalServer = $hasLocalServer;
         $this->installedSoftware = $installedSoftware;
-    }
-
-    public function getFacilityCode(): string
-    {
-        return $this->facilityCode;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function getCapacity(): int
-    {
-        return $this->capacity;
     }
 
     public function getPcUnitCount(): int
@@ -107,18 +101,5 @@ class ComputerLab
     public function getSoftwareSummary(): string
     {
         return implode(', ', $this->installedSoftware);
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    public function getLabChecklist(): array
-    {
-        return [
-            "Kesiapan {$this->pcUnitCount} Unit PC ({$this->osStack})",
-            'Koneksi Jaringan LAN & Switch Utama',
-            $this->hasProjector ? 'Proyektor LCD & Kabel HDMI/Type-C' : 'Monitor Instruktur',
-            'Reset Akun Praktikum & Software: ' . $this->getSoftwareSummary(),
-        ];
     }
 }

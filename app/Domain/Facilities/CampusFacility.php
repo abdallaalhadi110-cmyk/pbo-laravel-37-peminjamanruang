@@ -2,11 +2,12 @@
 
 namespace App\Domain\Facilities;
 
+use App\Domain\Scheduling\TimeSlot;
 use InvalidArgumentException;
 
 /**
- * Representasi entitas fasilitas kampus dengan enkapsulasi ketat (private/protected + getter/setter).
- * Pertemuan 5: Encapsulation.
+ * Parent class fasilitas kampus yang diturunkan ke AuditoriumHall dan ComputerLab.
+ * Pertemuan 6: Inheritance.
  */
 class CampusFacility
 {
@@ -160,6 +161,16 @@ class CampusFacility
         return $participants > 0 && $participants <= $this->capacity;
     }
 
+    public function getCategoryLabel(): string
+    {
+        return 'Fasilitas Kampus Umum';
+    }
+
+    public function calculateSetupBufferMinutes(): int
+    {
+        return 15;
+    }
+
     public function calculateEstimatedFee(float $durationHours): float
     {
         if ($durationHours <= 0) {
@@ -169,12 +180,41 @@ class CampusFacility
         return round($durationHours * $this->hourlyOperationalCost, 2);
     }
 
+    public function validateBaseConstraints(int $participants, TimeSlot $slot): void
+    {
+        if (! $this->isAvailable()) {
+            throw new InvalidArgumentException("Ruangan {$this->name} sedang dalam masa pemeliharaan.");
+        }
+
+        if (! $this->canAccommodate($participants)) {
+            throw new InvalidArgumentException(
+                "Jumlah peserta ({$participants}) melebihi kapasitas maksimal {$this->name} ({$this->capacity} orang)."
+            );
+        }
+
+        if ($slot->getDurationMinutes() < 60) {
+            throw new InvalidArgumentException('Durasi peminjaman minimal 60 menit.');
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getDefaultChecklist(): array
+    {
+        return [
+            'Kebersihan ruangan sebelum dan sesudah acara',
+            'Pengecekan kunci akses dan pencahayaan ruangan',
+        ];
+    }
+
     public function getFacilitySummary(): string
     {
         return sprintf(
-            '[%s] %s (Gedung %s, Lt. %d) - Kapasitas %d orang',
+            '[%s] %s (%s - Gedung %s, Lt. %d) - Kapasitas %d orang',
             $this->facilityCode,
             $this->name,
+            $this->getCategoryLabel(),
             $this->buildingName !== '' ? $this->buildingName : '-',
             $this->floor,
             $this->capacity
