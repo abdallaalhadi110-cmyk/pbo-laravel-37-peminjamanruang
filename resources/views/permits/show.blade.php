@@ -63,7 +63,7 @@
                 <tr>
                     <th class="bg-slate-50 px-4 py-2.5 text-left font-semibold text-slate-700">Jadwal Pelaksanaan</th>
                     <td class="px-4 py-2.5 font-semibold">
-                        {{ \App\Traits\HasIndonesianDates::formatTanggalIndonesia($borrowing->start_datetime) }},
+                        {{ \App\Models\Borrowing::formatTanggalIndonesia($borrowing->start_datetime) }},
                         pukul {{ $borrowing->start_datetime->format('H:i') }} &ndash; {{ $borrowing->end_datetime->format('H:i') }} WIB
                         <span class="text-xs font-normal text-slate-500">(Buffer persiapan {{ $borrowing->buffer_minutes }} menit)</span>
                     </td>
@@ -72,7 +72,7 @@
                     <th class="bg-slate-50 px-4 py-2.5 text-left font-semibold text-slate-700">Estimasi Peserta &amp; Biaya</th>
                     <td class="px-4 py-2.5">
                         {{ $borrowing->participant_count }} orang &bull;
-                        Biaya Operasional: <strong>{{ \App\Traits\HasIndonesianDates::formatRupiah($borrowing->estimated_fee) }}</strong>
+                        Biaya Operasional: <strong>{{ \App\Models\Borrowing::formatRupiah($borrowing->estimated_fee) }}</strong>
                     </td>
                 </tr>
             </tbody>
@@ -114,7 +114,7 @@
 
         <div class="text-sm text-center sm:text-right">
             <div class="text-xs text-slate-500">
-                Diterbitkan pada {{ \App\Traits\HasIndonesianDates::formatTanggalIndonesia($permitLetter->issued_at) }}
+                Diterbitkan pada {{ \App\Models\PermitLetter::formatTanggalIndonesia($permitLetter->issued_at) }}
             </div>
             <div class="font-semibold text-slate-800 mt-1">Pengelola Sarana &amp; Prasarana Kampus</div>
             <div class="h-14 flex items-center justify-center sm:justify-end">
