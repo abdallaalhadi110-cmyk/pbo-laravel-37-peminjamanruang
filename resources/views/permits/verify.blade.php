@@ -3,8 +3,8 @@
 @section('title', 'Verifikasi Surat Izin — SIMPRU Kampus')
 
 @section('content')
-<div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-    <div class="px-6 py-5 text-white {{ $isValid ? 'bg-emerald-600' : 'bg-rose-600' }}">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-200 {{ $isValid ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900' }}">
         <div class="text-xs uppercase tracking-wider font-semibold opacity-90">Portal Verifikasi Surat Izin Digital</div>
         <h1 class="text-lg font-extrabold mt-1">
             {{ $isValid ? 'SURAT IZIN SAH & TERVERIFIKASI' : 'SURAT IZIN TIDAK VALID / DIBATALKAN' }}

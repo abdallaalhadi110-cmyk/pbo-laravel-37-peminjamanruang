@@ -3,10 +3,10 @@
 @section('title', 'Daftar Akun — SIMPRU Kampus')
 
 @section('content')
-<div class="bg-white rounded-2xl shadow-xl border border-blue-100 overflow-hidden">
-    <div class="bg-blue-600 px-6 py-5 text-white">
-        <h1 class="text-lg font-bold">Registrasi Perwakilan Organisasi</h1>
-        <p class="text-xs text-blue-100 mt-0.5">Daftar untuk mengajukan peminjaman ruang &amp; laboratorium kampus</p>
+<div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+    <div class="bg-white border-b border-slate-200 px-6 py-5">
+        <h1 class="text-lg font-bold text-blue-950">Registrasi Perwakilan Organisasi</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Daftar untuk mengajukan peminjaman ruang &amp; laboratorium kampus</p>
     </div>
 
     <div class="p-6 space-y-4">

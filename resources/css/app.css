@@ -10,6 +10,11 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+html,
+body {
+    background-color: #ffffff;
+}
+
 /* Sistem Tombol 3D Taktil (3D Push Buttons) */
 .btn-3d,
 button[class*="bg-"],

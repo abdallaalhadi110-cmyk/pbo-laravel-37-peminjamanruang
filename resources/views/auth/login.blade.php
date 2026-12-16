@@ -3,13 +3,13 @@
 @section('title', 'Masuk — SIMPRU Kampus')
 
 @section('content')
-<div class="bg-white rounded-2xl shadow-xl border border-blue-100 overflow-hidden">
-    <div class="bg-blue-600 px-6 py-6 text-white">
+<div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+    <div class="bg-white border-b border-slate-200 px-6 py-5">
         <div class="flex items-center gap-3">
-            <div class="h-11 w-11 rounded-xl bg-white text-blue-700 flex items-center justify-center font-extrabold text-lg shadow-sm">SK</div>
+            <div class="h-11 w-11 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">SK</div>
             <div>
-                <h1 class="text-xl font-bold leading-tight">SIMPRU Kampus</h1>
-                <p class="text-xs text-blue-100">Sistem Manajemen Peminjaman Ruang &amp; Fasilitas</p>
+                <h1 class="text-xl font-bold leading-tight text-blue-950">SIMPRU Kampus</h1>
+                <p class="text-xs text-slate-500">Sistem Manajemen Peminjaman Ruang &amp; Fasilitas</p>
             </div>
         </div>
     </div>
