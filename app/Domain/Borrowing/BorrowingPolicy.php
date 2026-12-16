@@ -6,21 +6,35 @@ use App\Domain\Scheduling\TimeSlot;
 use DateTimeImmutable;
 
 /**
- * Kebijakan operasional peminjaman ruang kampus.
- * Pertemuan 3: Property & Method.
+ * Kebijakan operasional peminjaman ruang kampus dengan parameter terinisialisasi di __construct.
+ * Pertemuan 4: Constructor & Destructor.
  */
 class BorrowingPolicy
 {
-    public int $minAdvanceHours = 24;
-    public int $maxAdvanceDays = 60;
-    public int $campusOpenHour = 7;
-    public int $campusCloseHour = 21;
-    public int $minDurationMinutes = 60;
+    public int $minAdvanceHours;
+    public int $maxAdvanceDays;
+    public int $campusOpenHour;
+    public int $campusCloseHour;
+    public int $minDurationMinutes;
+
+    public function __construct(
+        int $minAdvanceHours = 12,
+        int $maxAdvanceDays = 60,
+        int $campusOpenHour = 7,
+        int $campusCloseHour = 21,
+        int $minDurationMinutes = 60
+    ) {
+        $this->minAdvanceHours = $minAdvanceHours;
+        $this->maxAdvanceDays = $maxAdvanceDays;
+        $this->campusOpenHour = $campusOpenHour;
+        $this->campusCloseHour = $campusCloseHour;
+        $this->minDurationMinutes = $minDurationMinutes;
+    }
 
     public function isWithinOperatingHours(TimeSlot $slot): bool
     {
-        $start = $slot->getStart();
-        $end = $slot->getEnd();
+        $start = $slot->start;
+        $end = $slot->end;
 
         if ($start->format('Y-m-d') !== $end->format('Y-m-d')) {
             return false;
@@ -38,7 +52,7 @@ class BorrowingPolicy
         $earliest = $now->modify("+{$this->minAdvanceHours} hours");
         $latest = $now->modify("+{$this->maxAdvanceDays} days");
 
-        return $slot->getStart() >= $earliest && $slot->getStart() <= $latest;
+        return $slot->start >= $earliest && $slot->start <= $latest;
     }
 
     public function validateDuration(TimeSlot $slot): bool

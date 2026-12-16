@@ -3,18 +3,36 @@
 namespace App\Domain\Facilities;
 
 /**
- * Representasi auditorium / aula seminar dengan property dan method khusus acara besar.
- * Pertemuan 3: Property & Method.
+ * Representasi auditorium / aula seminar kampus dengan constructor state initialization.
+ * Pertemuan 4: Constructor & Destructor.
  */
 class AuditoriumHall
 {
-    public string $facilityCode = '';
-    public string $name = '';
-    public int $capacity = 0;
-    public bool $hasStageAudio = true;
-    public float $stageAreaSqm = 30.0;
-    public int $microphoneCount = 4;
-    public int $projectorCount = 2;
+    public string $facilityCode;
+    public string $name;
+    public int $capacity;
+    public bool $hasStageAudio;
+    public float $stageAreaSqm;
+    public int $microphoneCount;
+    public int $projectorCount;
+
+    public function __construct(
+        string $facilityCode,
+        string $name,
+        int $capacity,
+        bool $hasStageAudio = true,
+        float $stageAreaSqm = 30.0,
+        int $microphoneCount = 4,
+        int $projectorCount = 2
+    ) {
+        $this->facilityCode = $facilityCode;
+        $this->name = $name;
+        $this->capacity = $capacity;
+        $this->hasStageAudio = $hasStageAudio;
+        $this->stageAreaSqm = $stageAreaSqm;
+        $this->microphoneCount = $microphoneCount;
+        $this->projectorCount = $projectorCount;
+    }
 
     public function hasStageSupport(): bool
     {

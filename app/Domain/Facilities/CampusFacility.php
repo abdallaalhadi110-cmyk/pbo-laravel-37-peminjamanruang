@@ -3,22 +3,47 @@
 namespace App\Domain\Facilities;
 
 /**
- * Representasi entitas fasilitas/ruangan kampus dengan property & method proses bisnis.
- * Pertemuan 3: Property & Method.
+ * Representasi entitas fasilitas/ruangan kampus dengan inisialisasi via __construct.
+ * Pertemuan 4: Constructor & Destructor.
  */
 class CampusFacility
 {
-    public string $facilityCode = '';
-    public string $name = '';
-    public string $buildingName = '';
-    public int $capacity = 0;
-    public int $floor = 1;
-    public float $hourlyOperationalCost = 0.0;
-    public string $status = 'available';
-    public bool $requiresTechApproval = false;
+    public string $facilityCode;
+    public string $name;
+    public string $buildingName;
+    public int $capacity;
+    public int $floor;
+    public float $hourlyOperationalCost;
+    public string $status;
+    public bool $requiresTechApproval;
 
     /** @var array<string, mixed> */
-    public array $specifications = [];
+    public array $specifications;
+
+    /**
+     * @param  array<string, mixed>  $specifications
+     */
+    public function __construct(
+        string $facilityCode,
+        string $name,
+        string $buildingName,
+        int $capacity,
+        int $floor = 1,
+        float $hourlyOperationalCost = 0.0,
+        string $status = 'available',
+        bool $requiresTechApproval = false,
+        array $specifications = []
+    ) {
+        $this->facilityCode = $facilityCode;
+        $this->name = $name;
+        $this->buildingName = $buildingName;
+        $this->capacity = $capacity;
+        $this->floor = $floor;
+        $this->hourlyOperationalCost = $hourlyOperationalCost;
+        $this->status = $status;
+        $this->requiresTechApproval = $requiresTechApproval;
+        $this->specifications = $specifications;
+    }
 
     public function isAvailable(): bool
     {

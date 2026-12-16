@@ -3,29 +3,37 @@
 namespace App\Domain\Scheduling;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 
 /**
- * Representasi rentang waktu peminjaman beserta kalkulasi durasi dan deteksi irisan jadwal.
- * Pertemuan 3: Property & Method.
+ * Representasi rentang waktu peminjaman dengan inisialisasi aman lewat __construct.
+ * Pertemuan 4: Constructor & Destructor.
  */
 class TimeSlot
 {
-    public string $startDatetime = '';
-    public string $endDatetime = '';
+    public DateTimeImmutable $start;
+    public DateTimeImmutable $end;
 
-    public function getStart(): DateTimeImmutable
+    public function __construct(DateTimeImmutable|string $startDatetime, DateTimeImmutable|string $endDatetime)
     {
-        return new DateTimeImmutable($this->startDatetime);
-    }
+        $start = $startDatetime instanceof DateTimeImmutable
+            ? $startDatetime
+            : new DateTimeImmutable($startDatetime);
+        $end = $endDatetime instanceof DateTimeImmutable
+            ? $endDatetime
+            : new DateTimeImmutable($endDatetime);
 
-    public function getEnd(): DateTimeImmutable
-    {
-        return new DateTimeImmutable($this->endDatetime);
+        if ($end <= $start) {
+            throw new InvalidArgumentException('Waktu selesai harus lebih akhir daripada waktu mulai.');
+        }
+
+        $this->start = $start;
+        $this->end = $end;
     }
 
     public function getDurationMinutes(): int
     {
-        $seconds = $this->getEnd()->getTimestamp() - $this->getStart()->getTimestamp();
+        $seconds = $this->end->getTimestamp() - $this->start->getTimestamp();
 
         return (int) floor($seconds / 60);
     }
@@ -37,14 +45,14 @@ class TimeSlot
 
     public function overlapsWith(self $other, int $bufferMinutes = 0): bool
     {
-        $bufferedStart = $this->getStart()->modify("-{$bufferMinutes} minutes");
-        $bufferedEnd = $this->getEnd()->modify("+{$bufferMinutes} minutes");
+        $bufferedStart = $this->start->modify("-{$bufferMinutes} minutes");
+        $bufferedEnd = $this->end->modify("+{$bufferMinutes} minutes");
 
-        return $bufferedStart < $other->getEnd() && $bufferedEnd > $other->getStart();
+        return $bufferedStart < $other->end && $bufferedEnd > $other->start;
     }
 
     public function formatRange(): string
     {
-        return $this->getStart()->format('d/m/Y H:i') . ' - ' . $this->getEnd()->format('H:i');
+        return $this->start->format('d/m/Y H:i') . ' - ' . $this->end->format('H:i');
     }
 }
