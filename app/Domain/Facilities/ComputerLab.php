@@ -104,6 +104,11 @@ class ComputerLab extends CampusFacility
         return implode(', ', $this->installedSoftware);
     }
 
+    public function getFacilityTypeKey(): string
+    {
+        return 'computer_lab';
+    }
+
     public function getCategoryLabel(): string
     {
         return 'Laboratorium Komputer';

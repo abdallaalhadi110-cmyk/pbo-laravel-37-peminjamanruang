@@ -106,6 +106,11 @@ class AuditoriumHall extends CampusFacility
         return (int) ceil($this->getCapacity() * 0.20);
     }
 
+    public function getFacilityTypeKey(): string
+    {
+        return 'auditorium';
+    }
+
     public function getCategoryLabel(): string
     {
         return 'Auditorium / Ruang Seminar';

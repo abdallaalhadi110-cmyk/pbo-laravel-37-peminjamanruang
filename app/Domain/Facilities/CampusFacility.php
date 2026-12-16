@@ -6,10 +6,10 @@ use App\Domain\Scheduling\TimeSlot;
 use InvalidArgumentException;
 
 /**
- * Parent class fasilitas kampus yang diturunkan ke AuditoriumHall dan ComputerLab.
- * Pertemuan 6: Inheritance.
+ * Abstract parent class fasilitas kampus yang tidak dapat diinstansiasi langsung.
+ * Pertemuan 8: Abstraction.
  */
-class CampusFacility
+abstract class CampusFacility
 {
     private string $facilityCode;
     protected string $name;
@@ -161,15 +161,11 @@ class CampusFacility
         return $participants > 0 && $participants <= $this->capacity;
     }
 
-    public function getCategoryLabel(): string
-    {
-        return 'Fasilitas Kampus Umum';
-    }
+    abstract public function getFacilityTypeKey(): string;
 
-    public function calculateSetupBufferMinutes(): int
-    {
-        return 15;
-    }
+    abstract public function getCategoryLabel(): string;
+
+    abstract public function calculateSetupBufferMinutes(): int;
 
     public function calculateEstimatedFee(float $durationHours): float
     {
@@ -197,10 +193,7 @@ class CampusFacility
         $this->validateFacilitySpecificRules($participants, $slot);
     }
 
-    protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void
-    {
-        // Perilaku dasar; di-override oleh subclass sesuai karakteristik ruang.
-    }
+    abstract protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void;
 
     public function validateBaseConstraints(int $participants, TimeSlot $slot): void
     {
@@ -222,13 +215,7 @@ class CampusFacility
     /**
      * @return array<int, string>
      */
-    public function getDefaultChecklist(): array
-    {
-        return [
-            'Kebersihan ruangan sebelum dan sesudah acara',
-            'Pengecekan kunci akses dan pencahayaan ruangan',
-        ];
-    }
+    abstract public function getDefaultChecklist(): array;
 
     public function getFacilitySummary(): string
     {
