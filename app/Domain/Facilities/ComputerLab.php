@@ -2,11 +2,12 @@
 
 namespace App\Domain\Facilities;
 
+use App\Domain\Scheduling\TimeSlot;
 use InvalidArgumentException;
 
 /**
- * Child class ComputerLab mewarisi CampusFacility (Inheritance).
- * Pertemuan 6: Inheritance.
+ * Child class ComputerLab dengan method overriding (Polymorphism).
+ * Pertemuan 7: Polymorphism.
  */
 class ComputerLab extends CampusFacility
 {
@@ -101,5 +102,52 @@ class ComputerLab extends CampusFacility
     public function getSoftwareSummary(): string
     {
         return implode(', ', $this->installedSoftware);
+    }
+
+    public function getCategoryLabel(): string
+    {
+        return 'Laboratorium Komputer';
+    }
+
+    public function calculateSetupBufferMinutes(): int
+    {
+        return 30;
+    }
+
+    public function calculateOperationalFee(TimeSlot $slot): float
+    {
+        $baseFee = parent::calculateOperationalFee($slot);
+        $serverSurcharge = $this->hasLocalServer ? 50000.0 : 0.0;
+
+        return round($baseFee + $serverSurcharge, 2);
+    }
+
+    protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void
+    {
+        if (! $this->hasSufficientWorkstations($participants)) {
+            throw new InvalidArgumentException(
+                "Peserta ({$participants} orang) melebihi jumlah unit PC tersedia ({$this->pcUnitCount} PC)."
+            );
+        }
+
+        if ($slot->getDurationMinutes() > 240) {
+            throw new InvalidArgumentException(
+                'Peminjaman Laboratorium Komputer dibatasi maksimal 4 jam (240 menit) per sesi.'
+            );
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getDefaultChecklist(): array
+    {
+        return [
+            "Kesiapan {$this->pcUnitCount} Unit PC ({$this->osStack})",
+            'Koneksi Jaringan LAN & Switch Utama aktif',
+            $this->hasProjector ? 'Proyektor LCD & Kabel HDMI/Type-C tersedia' : 'Monitor Instruktur aktif',
+            'Software terpasang: ' . $this->getSoftwareSummary(),
+            'Buffer reset sistem 30 menit sebelum & sesudah sesi',
+        ];
     }
 }

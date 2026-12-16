@@ -2,11 +2,12 @@
 
 namespace App\Domain\Facilities;
 
+use App\Domain\Scheduling\TimeSlot;
 use InvalidArgumentException;
 
 /**
- * Child class AuditoriumHall mewarisi CampusFacility (Inheritance).
- * Pertemuan 6: Inheritance.
+ * Child class AuditoriumHall dengan method overriding (Polymorphism).
+ * Pertemuan 7: Polymorphism.
  */
 class AuditoriumHall extends CampusFacility
 {
@@ -103,5 +104,46 @@ class AuditoriumHall extends CampusFacility
     public function getMinimumRecommendedParticipants(): int
     {
         return (int) ceil($this->getCapacity() * 0.20);
+    }
+
+    public function getCategoryLabel(): string
+    {
+        return 'Auditorium / Ruang Seminar';
+    }
+
+    public function calculateSetupBufferMinutes(): int
+    {
+        return 60;
+    }
+
+    public function calculateOperationalFee(TimeSlot $slot): float
+    {
+        $baseFee = parent::calculateOperationalFee($slot);
+        $stageAudioFee = $this->hasStageAudio ? 100000.0 : 0.0;
+
+        return round($baseFee + $stageAudioFee, 2);
+    }
+
+    protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void
+    {
+        $minParticipants = $this->getMinimumRecommendedParticipants();
+        if ($participants < $minParticipants) {
+            throw new InvalidArgumentException(
+                "Auditorium {$this->name} memerlukan minimal {$minParticipants} peserta (20% kapasitas) agar efisien."
+            );
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getDefaultChecklist(): array
+    {
+        return [
+            "Sistem Audio Panggung ({$this->microphoneCount} mikrofon nirkabel)",
+            "Proyektor Utama ({$this->projectorCount} unit) & Layar Lebar",
+            sprintf('Area Panggung %.1f m2 dalam kondisi bersih dan bebas hambatan', $this->stageAreaSqm),
+            'Buffer persiapan 60 menit sebelum & sesudah acara',
+        ];
     }
 }

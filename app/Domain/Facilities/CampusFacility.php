@@ -180,6 +180,28 @@ class CampusFacility
         return round($durationHours * $this->hourlyOperationalCost, 2);
     }
 
+    /**
+     * Metode polimorfik yang dapat di-override oleh setiap jenis fasilitas.
+     */
+    public function calculateOperationalFee(TimeSlot $slot): float
+    {
+        return $this->calculateEstimatedFee($slot->getDurationHours());
+    }
+
+    /**
+     * Validasi aturan khusus fasilitas (template + polymorphic hook).
+     */
+    public function validateBorrowingRules(int $participants, TimeSlot $slot): void
+    {
+        $this->validateBaseConstraints($participants, $slot);
+        $this->validateFacilitySpecificRules($participants, $slot);
+    }
+
+    protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void
+    {
+        // Perilaku dasar; di-override oleh subclass sesuai karakteristik ruang.
+    }
+
     public function validateBaseConstraints(int $participants, TimeSlot $slot): void
     {
         if (! $this->isAvailable()) {
