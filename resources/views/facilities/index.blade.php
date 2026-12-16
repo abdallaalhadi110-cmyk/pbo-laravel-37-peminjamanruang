@@ -92,22 +92,25 @@
             </div>
 
             <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-                <a href="{{ route('facilities.show', $facility) }}" class="text-xs font-semibold text-slate-700 hover:text-indigo-600">
-                    Detail &amp; Jadwal &rarr;
+                <a href="{{ route('facilities.show', $facility) }}"
+                    class="btn-3d btn-3d-sm rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                    Detail &amp; Jadwal
                 </a>
                 <div class="flex items-center gap-2">
                     @if (auth()->user()->isAdmin())
-                        <a href="{{ route('facilities.edit', $facility) }}" class="text-xs font-semibold text-amber-600 hover:underline">Edit</a>
+                        <a href="{{ route('facilities.edit', $facility) }}"
+                            class="btn-3d btn-3d-sm rounded-lg bg-amber-100 border border-amber-300 px-2.5 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-200">Edit</a>
                         <form action="{{ route('facilities.destroy', $facility) }}" method="POST" class="inline"
                             onsubmit="return confirm('Hapus fasilitas ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+                            <button type="submit"
+                                class="btn-3d btn-3d-sm rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">Hapus</button>
                         </form>
                     @endif
                     @if ($facility->status === 'available')
                         <a href="{{ route('borrowings.create', ['facility_id' => $facility->id]) }}"
-                            class="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
+                            class="btn-3d btn-3d-sm rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
                             Pinjam
                         </a>
                     @endif

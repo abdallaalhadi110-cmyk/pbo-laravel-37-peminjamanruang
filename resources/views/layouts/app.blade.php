@@ -15,7 +15,7 @@
                 <span>SIMPRU Kampus</span>
             </a>
             <button type="button" onclick="document.getElementById('sidebar-nav').classList.toggle('hidden')"
-                class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium hover:bg-slate-800">
+                class="btn-3d btn-3d-sm rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium hover:bg-slate-700">
                 Menu
             </button>
         </header>

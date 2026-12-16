@@ -11,8 +11,8 @@
         <input type="text" name="search" value="{{ $search }}" placeholder="SI/KAMPUS/... atau nama acara..."
             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500">
     </div>
-    <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Cari</button>
-    <a href="{{ route('permits.index') }}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
+    <button type="submit" class="btn-3d rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Cari</button>
+    <a href="{{ route('permits.index') }}" class="btn-3d rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
 </form>
 
 <div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-x-auto">

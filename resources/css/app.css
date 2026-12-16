@@ -10,6 +10,158 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* Sistem Tombol 3D Taktil (3D Push Buttons) */
+.btn-3d,
+button[class*="bg-"],
+a[class*="bg-indigo-600"],
+a[class*="bg-emerald-600"],
+a[class*="bg-rose-600"],
+a[class*="bg-amber-500"],
+a[class*="bg-slate-900"],
+a[class*="bg-slate-800"],
+a[class*="bg-indigo-50"],
+a[class*="bg-emerald-50"],
+a[class*="bg-rose-50"],
+a[class*="bg-amber-50"],
+a[class*="border-slate-300"] {
+    --btn-lip-color: #cbd5e1;
+    --btn-glow-color: rgba(15, 23, 42, 0.14);
+    --btn-highlight: rgba(255, 255, 255, 0.65);
+    --btn-depth: 4px;
+    position: relative;
+    cursor: pointer;
+    transform: translateY(0);
+    transition:
+        transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 150ms ease,
+        filter 150ms ease;
+    box-shadow:
+        0 var(--btn-depth) 0 var(--btn-lip-color),
+        0 7px 14px -3px var(--btn-glow-color),
+        inset 0 1px 0 var(--btn-highlight);
+}
+
+/* Varian warna 3D */
+[class*="bg-indigo-600"].btn-3d,
+button[class*="bg-indigo-600"],
+a[class*="bg-indigo-600"] {
+    --btn-lip-color: #3730a3;
+    --btn-glow-color: rgba(67, 56, 202, 0.38);
+    --btn-highlight: rgba(255, 255, 255, 0.3);
+}
+
+[class*="bg-emerald-600"].btn-3d,
+button[class*="bg-emerald-600"],
+a[class*="bg-emerald-600"] {
+    --btn-lip-color: #065f46;
+    --btn-glow-color: rgba(5, 150, 105, 0.35);
+    --btn-highlight: rgba(255, 255, 255, 0.3);
+}
+
+[class*="bg-rose-600"].btn-3d,
+button[class*="bg-rose-600"],
+a[class*="bg-rose-600"] {
+    --btn-lip-color: #9f1239;
+    --btn-glow-color: rgba(225, 29, 72, 0.35);
+    --btn-highlight: rgba(255, 255, 255, 0.28);
+}
+
+[class*="bg-amber-500"].btn-3d,
+button[class*="bg-amber-500"],
+a[class*="bg-amber-500"] {
+    --btn-lip-color: #b45309;
+    --btn-glow-color: rgba(217, 119, 6, 0.32);
+    --btn-highlight: rgba(255, 255, 255, 0.35);
+}
+
+[class*="bg-slate-900"].btn-3d,
+button[class*="bg-slate-900"],
+a[class*="bg-slate-900"],
+button[class*="bg-slate-800"],
+a[class*="bg-slate-800"] {
+    --btn-lip-color: #020617;
+    --btn-glow-color: rgba(15, 23, 42, 0.36);
+    --btn-highlight: rgba(255, 255, 255, 0.16);
+}
+
+button[class*="bg-indigo-50"],
+a[class*="bg-indigo-50"] {
+    --btn-lip-color: #a5b4fc;
+    --btn-glow-color: rgba(99, 102, 241, 0.18);
+}
+
+button[class*="bg-emerald-50"],
+a[class*="bg-emerald-50"],
+button[class*="bg-emerald-100"],
+a[class*="bg-emerald-100"] {
+    --btn-lip-color: #6ee7b7;
+    --btn-glow-color: rgba(16, 185, 129, 0.18);
+}
+
+button[class*="bg-amber-100"],
+a[class*="bg-amber-100"],
+a[class*="bg-amber-50"] {
+    --btn-lip-color: #fcd34d;
+    --btn-glow-color: rgba(245, 158, 11, 0.18);
+}
+
+button[class*="bg-sky-100"],
+a[class*="bg-sky-100"] {
+    --btn-lip-color: #7dd3fc;
+    --btn-glow-color: rgba(14, 165, 233, 0.18);
+}
+
+button[class*="bg-rose-50"],
+a[class*="bg-rose-50"] {
+    --btn-lip-color: #fda4af;
+    --btn-glow-color: rgba(244, 63, 94, 0.18);
+}
+
+.btn-3d-sm {
+    --btn-depth: 3px;
+}
+
+.btn-3d:hover,
+button[class*="bg-"]:hover,
+a[class*="bg-indigo-600"]:hover,
+a[class*="bg-emerald-600"]:hover,
+a[class*="bg-rose-600"]:hover,
+a[class*="bg-amber-500"]:hover,
+a[class*="bg-slate-900"]:hover,
+a[class*="bg-slate-800"]:hover,
+a[class*="bg-indigo-50"]:hover,
+a[class*="bg-emerald-50"]:hover,
+a[class*="bg-rose-50"]:hover,
+a[class*="bg-amber-50"]:hover,
+a[class*="border-slate-300"]:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 calc(var(--btn-depth) + 1px) 0 var(--btn-lip-color),
+        0 10px 18px -4px var(--btn-glow-color),
+        inset 0 1px 0 var(--btn-highlight);
+}
+
+.btn-3d:active,
+button[class*="bg-"]:active,
+a[class*="bg-indigo-600"]:active,
+a[class*="bg-emerald-600"]:active,
+a[class*="bg-rose-600"]:active,
+a[class*="bg-amber-500"]:active,
+a[class*="bg-slate-900"]:active,
+a[class*="bg-slate-800"]:active,
+a[class*="bg-indigo-50"]:active,
+a[class*="bg-emerald-50"]:active,
+a[class*="bg-rose-50"]:active,
+a[class*="bg-amber-50"]:active,
+a[class*="border-slate-300"]:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 1px 0 var(--btn-lip-color),
+        0 2px 4px -1px var(--btn-glow-color),
+        inset 0 1px 0 var(--btn-highlight);
+}
+
 @media print {
     .no-print {
         display: none !important;

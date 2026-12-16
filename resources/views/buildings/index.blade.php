@@ -60,17 +60,22 @@
                             {{ $building->is_active ? 'Aktif' : 'Nonaktif' }}
                         </span>
                     </td>
-                    <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
-                        <a href="{{ route('buildings.show', $building) }}" class="text-indigo-600 hover:underline font-medium">Detail</a>
-                        @if (auth()->user()->isAdmin())
-                            <a href="{{ route('buildings.edit', $building) }}" class="text-amber-600 hover:underline font-medium">Edit</a>
-                            <form action="{{ route('buildings.destroy', $building) }}" method="POST" class="inline"
-                                onsubmit="return confirm('Hapus gedung ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-rose-600 hover:underline font-medium">Hapus</button>
-                            </form>
-                        @endif
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-2">
+                            <a href="{{ route('buildings.show', $building) }}"
+                                class="btn-3d btn-3d-sm rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Detail</a>
+                            @if (auth()->user()->isAdmin())
+                                <a href="{{ route('buildings.edit', $building) }}"
+                                    class="btn-3d btn-3d-sm rounded-lg bg-amber-100 border border-amber-300 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-200">Edit</a>
+                                <form action="{{ route('buildings.destroy', $building) }}" method="POST" class="inline"
+                                    onsubmit="return confirm('Hapus gedung ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="btn-3d btn-3d-sm rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100">Hapus</button>
+                                </form>
+                            @endif
+                        </div>
                     </td>
                 </tr>
             @empty

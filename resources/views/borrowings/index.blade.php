@@ -77,11 +77,15 @@
                     <td class="px-4 py-3.5 text-center">
                         @include('partials.status-badge', ['status' => $item->status])
                     </td>
-                    <td class="px-4 py-3.5 text-right space-x-2 whitespace-nowrap">
-                        <a href="{{ route('borrowings.show', $item) }}" class="text-indigo-600 hover:underline font-semibold">Detail</a>
-                        @if ($item->permitLetter)
-                            <a href="{{ route('permits.show', $item->permitLetter) }}" class="text-emerald-700 hover:underline font-semibold">Surat Izin</a>
-                        @endif
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-2">
+                            <a href="{{ route('borrowings.show', $item) }}"
+                                class="btn-3d btn-3d-sm rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Detail</a>
+                            @if ($item->permitLetter)
+                                <a href="{{ route('permits.show', $item->permitLetter) }}"
+                                    class="btn-3d btn-3d-sm rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700">Surat Izin</a>
+                            @endif
+                        </div>
                     </td>
                 </tr>
             @empty
