@@ -6,13 +6,13 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 
 /**
- * Representasi rentang waktu peminjaman dengan inisialisasi aman lewat __construct.
- * Pertemuan 4: Constructor & Destructor.
+ * Representasi rentang waktu peminjaman terenkapsulasi (immutable access via getter).
+ * Pertemuan 5: Encapsulation.
  */
 class TimeSlot
 {
-    public DateTimeImmutable $start;
-    public DateTimeImmutable $end;
+    private DateTimeImmutable $start;
+    private DateTimeImmutable $end;
 
     public function __construct(DateTimeImmutable|string $startDatetime, DateTimeImmutable|string $endDatetime)
     {
@@ -23,12 +23,27 @@ class TimeSlot
             ? $endDatetime
             : new DateTimeImmutable($endDatetime);
 
+        $this->setRange($start, $end);
+    }
+
+    private function setRange(DateTimeImmutable $start, DateTimeImmutable $end): void
+    {
         if ($end <= $start) {
             throw new InvalidArgumentException('Waktu selesai harus lebih akhir daripada waktu mulai.');
         }
 
         $this->start = $start;
         $this->end = $end;
+    }
+
+    public function getStart(): DateTimeImmutable
+    {
+        return $this->start;
+    }
+
+    public function getEnd(): DateTimeImmutable
+    {
+        return $this->end;
     }
 
     public function getDurationMinutes(): int
@@ -48,7 +63,7 @@ class TimeSlot
         $bufferedStart = $this->start->modify("-{$bufferMinutes} minutes");
         $bufferedEnd = $this->end->modify("+{$bufferMinutes} minutes");
 
-        return $bufferedStart < $other->end && $bufferedEnd > $other->start;
+        return $bufferedStart < $other->getEnd() && $bufferedEnd > $other->getStart();
     }
 
     public function formatRange(): string

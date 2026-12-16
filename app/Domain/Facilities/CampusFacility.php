@@ -2,23 +2,25 @@
 
 namespace App\Domain\Facilities;
 
+use InvalidArgumentException;
+
 /**
- * Representasi entitas fasilitas/ruangan kampus dengan inisialisasi via __construct.
- * Pertemuan 4: Constructor & Destructor.
+ * Representasi entitas fasilitas kampus dengan enkapsulasi ketat (private/protected + getter/setter).
+ * Pertemuan 5: Encapsulation.
  */
 class CampusFacility
 {
-    public string $facilityCode;
-    public string $name;
-    public string $buildingName;
-    public int $capacity;
-    public int $floor;
-    public float $hourlyOperationalCost;
-    public string $status;
-    public bool $requiresTechApproval;
+    private string $facilityCode;
+    protected string $name;
+    protected string $buildingName;
+    private int $capacity;
+    protected int $floor;
+    private float $hourlyOperationalCost;
+    protected string $status;
+    protected bool $requiresTechApproval;
 
     /** @var array<string, mixed> */
-    public array $specifications;
+    protected array $specifications;
 
     /**
      * @param  array<string, mixed>  $specifications
@@ -34,15 +36,118 @@ class CampusFacility
         bool $requiresTechApproval = false,
         array $specifications = []
     ) {
-        $this->facilityCode = $facilityCode;
-        $this->name = $name;
-        $this->buildingName = $buildingName;
-        $this->capacity = $capacity;
-        $this->floor = $floor;
-        $this->hourlyOperationalCost = $hourlyOperationalCost;
-        $this->status = $status;
+        $this->setFacilityCode($facilityCode);
+        $this->setName($name);
+        $this->setBuildingName($buildingName);
+        $this->setCapacity($capacity);
+        $this->setFloor($floor);
+        $this->setHourlyOperationalCost($hourlyOperationalCost);
+        $this->setStatus($status);
         $this->requiresTechApproval = $requiresTechApproval;
         $this->specifications = $specifications;
+    }
+
+    public function getFacilityCode(): string
+    {
+        return $this->facilityCode;
+    }
+
+    protected function setFacilityCode(string $facilityCode): void
+    {
+        $trimmed = strtoupper(trim($facilityCode));
+        if ($trimmed === '') {
+            throw new InvalidArgumentException('Kode fasilitas tidak boleh kosong.');
+        }
+        $this->facilityCode = $trimmed;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): void
+    {
+        $trimmed = trim($name);
+        if ($trimmed === '') {
+            throw new InvalidArgumentException('Nama fasilitas tidak boleh kosong.');
+        }
+        $this->name = $trimmed;
+    }
+
+    public function getBuildingName(): string
+    {
+        return $this->buildingName;
+    }
+
+    public function setBuildingName(string $buildingName): void
+    {
+        $this->buildingName = trim($buildingName);
+    }
+
+    public function getCapacity(): int
+    {
+        return $this->capacity;
+    }
+
+    public function setCapacity(int $capacity): void
+    {
+        if ($capacity <= 0) {
+            throw new InvalidArgumentException('Kapasitas ruangan harus lebih dari 0.');
+        }
+        $this->capacity = $capacity;
+    }
+
+    public function getFloor(): int
+    {
+        return $this->floor;
+    }
+
+    public function setFloor(int $floor): void
+    {
+        if ($floor < 1) {
+            throw new InvalidArgumentException('Lantai gedung minimal bernilai 1.');
+        }
+        $this->floor = $floor;
+    }
+
+    public function getHourlyOperationalCost(): float
+    {
+        return $this->hourlyOperationalCost;
+    }
+
+    public function setHourlyOperationalCost(float $hourlyOperationalCost): void
+    {
+        if ($hourlyOperationalCost < 0) {
+            throw new InvalidArgumentException('Biaya operasional per jam tidak boleh negatif.');
+        }
+        $this->hourlyOperationalCost = $hourlyOperationalCost;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): void
+    {
+        if (! in_array($status, ['available', 'maintenance'], true)) {
+            throw new InvalidArgumentException("Status fasilitas tidak valid: {$status}");
+        }
+        $this->status = $status;
+    }
+
+    public function requiresTechApproval(): bool
+    {
+        return $this->requiresTechApproval;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getSpecifications(): array
+    {
+        return $this->specifications;
     }
 
     public function isAvailable(): bool

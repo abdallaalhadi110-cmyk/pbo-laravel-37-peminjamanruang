@@ -2,19 +2,21 @@
 
 namespace App\Domain\Facilities;
 
+use InvalidArgumentException;
+
 /**
- * Representasi auditorium / aula seminar kampus dengan constructor state initialization.
- * Pertemuan 4: Constructor & Destructor.
+ * Representasi auditorium kampus dengan atribut terenkapsulasi.
+ * Pertemuan 5: Encapsulation.
  */
 class AuditoriumHall
 {
-    public string $facilityCode;
-    public string $name;
-    public int $capacity;
-    public bool $hasStageAudio;
-    public float $stageAreaSqm;
-    public int $microphoneCount;
-    public int $projectorCount;
+    private string $facilityCode;
+    private string $name;
+    private int $capacity;
+    private bool $hasStageAudio;
+    private float $stageAreaSqm;
+    private int $microphoneCount;
+    private int $projectorCount;
 
     public function __construct(
         string $facilityCode,
@@ -25,12 +27,75 @@ class AuditoriumHall
         int $microphoneCount = 4,
         int $projectorCount = 2
     ) {
-        $this->facilityCode = $facilityCode;
-        $this->name = $name;
+        if ($capacity <= 0) {
+            throw new InvalidArgumentException('Kapasitas auditorium harus lebih dari 0.');
+        }
+
+        $this->facilityCode = strtoupper(trim($facilityCode));
+        $this->name = trim($name);
         $this->capacity = $capacity;
         $this->hasStageAudio = $hasStageAudio;
+        $this->setStageAreaSqm($stageAreaSqm);
+        $this->setMicrophoneCount($microphoneCount);
+        $this->setProjectorCount($projectorCount);
+    }
+
+    public function getFacilityCode(): string
+    {
+        return $this->facilityCode;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function getCapacity(): int
+    {
+        return $this->capacity;
+    }
+
+    public function hasStageAudio(): bool
+    {
+        return $this->hasStageAudio;
+    }
+
+    public function getStageAreaSqm(): float
+    {
+        return $this->stageAreaSqm;
+    }
+
+    public function setStageAreaSqm(float $stageAreaSqm): void
+    {
+        if ($stageAreaSqm < 0) {
+            throw new InvalidArgumentException('Luas panggung tidak boleh negatif.');
+        }
         $this->stageAreaSqm = $stageAreaSqm;
+    }
+
+    public function getMicrophoneCount(): int
+    {
+        return $this->microphoneCount;
+    }
+
+    public function setMicrophoneCount(int $microphoneCount): void
+    {
+        if ($microphoneCount < 0) {
+            throw new InvalidArgumentException('Jumlah mikrofon tidak boleh negatif.');
+        }
         $this->microphoneCount = $microphoneCount;
+    }
+
+    public function getProjectorCount(): int
+    {
+        return $this->projectorCount;
+    }
+
+    public function setProjectorCount(int $projectorCount): void
+    {
+        if ($projectorCount < 0) {
+            throw new InvalidArgumentException('Jumlah proyektor tidak boleh negatif.');
+        }
         $this->projectorCount = $projectorCount;
     }
 

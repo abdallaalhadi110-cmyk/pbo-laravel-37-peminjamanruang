@@ -3,19 +3,19 @@
 namespace App\Domain\Borrowing;
 
 /**
- * Pelacak siklus hidup proses peminjaman (demonstrasi Constructor & Destructor).
- * Pertemuan 4: Constructor & Destructor.
+ * Pelacak siklus hidup proses peminjaman terenkapsulasi.
+ * Pertemuan 5: Encapsulation.
  */
 class AuditSessionTracker
 {
-    public string $sessionId;
-    public float $startedAtMicrotime;
+    private string $sessionId;
+    private float $startedAtMicrotime;
 
     /** @var array<int, string> */
-    public array $events = [];
+    private array $events = [];
 
     /** @var array<int, string> */
-    public static array $completedSessions = [];
+    private static array $completedSessions = [];
 
     public function __construct(string $context = 'borrowing_process')
     {
@@ -24,9 +24,30 @@ class AuditSessionTracker
         $this->events[] = "Session started [{$this->sessionId}]";
     }
 
+    public function getSessionId(): string
+    {
+        return $this->sessionId;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getEvents(): array
+    {
+        return $this->events;
+    }
+
     public function record(string $message): void
     {
         $this->events[] = $message;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public static function getCompletedSessions(): array
+    {
+        return self::$completedSessions;
     }
 
     public function __destruct()
