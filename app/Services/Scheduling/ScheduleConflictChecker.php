@@ -4,6 +4,7 @@ namespace App\Services\Scheduling;
 
 use App\Domain\Facilities\CampusFacility;
 use App\Domain\Scheduling\TimeSlot;
+use App\Exceptions\ScheduleConflictException;
 use App\Interfaces\ConflictCheckerInterface;
 
 /**
@@ -30,6 +31,29 @@ class ScheduleConflictChecker implements ConflictCheckerInterface
         ?int $ignoreBorrowingId = null
     ): bool {
         return count($this->findConflictingBookings($facility, $facilityId, $requestedSlot, $ignoreBorrowingId)) > 0;
+    }
+
+    /**
+     * Memastikan tidak ada jadwal bentrok; melempar ScheduleConflictException lengkap dengan alternatif.
+     * Pertemuan 11: Exception Handling.
+     */
+    public function ensureNoConflict(
+        CampusFacility $facility,
+        int $facilityId,
+        int $participants,
+        TimeSlot $requestedSlot,
+        ?int $ignoreBorrowingId = null
+    ): void {
+        $conflicts = $this->findConflictingBookings($facility, $facilityId, $requestedSlot, $ignoreBorrowingId);
+        if ($conflicts !== []) {
+            throw new ScheduleConflictException(
+                $facility->getName(),
+                $facility->calculateSetupBufferMinutes(),
+                $conflicts,
+                $this->suggestAlternativeSlots($facility, $facilityId, $requestedSlot),
+                $this->suggestAlternativeFacilities($facilityId, $participants, $requestedSlot)
+            );
+        }
     }
 
     public function findConflictingBookings(

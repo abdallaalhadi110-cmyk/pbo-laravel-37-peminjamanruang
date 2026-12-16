@@ -2,8 +2,8 @@
 
 namespace App\Domain\Scheduling;
 
+use App\Exceptions\InvalidBorrowingRuleException;
 use DateTimeImmutable;
-use InvalidArgumentException;
 
 /**
  * Final Value Object untuk rentang waktu peminjaman (tidak dapat di-extend).
@@ -29,7 +29,7 @@ final class TimeSlot
     private function setRange(DateTimeImmutable $start, DateTimeImmutable $end): void
     {
         if ($end <= $start) {
-            throw new InvalidArgumentException('Waktu selesai harus lebih akhir daripada waktu mulai.');
+            throw new InvalidBorrowingRuleException('Waktu selesai harus lebih akhir daripada waktu mulai.');
         }
 
         $this->start = $start;

@@ -3,6 +3,9 @@
 namespace App\Domain\Facilities;
 
 use App\Domain\Scheduling\TimeSlot;
+use App\Exceptions\FacilityCapacityExceededException;
+use App\Exceptions\FacilityMaintenanceException;
+use App\Exceptions\InvalidBorrowingRuleException;
 use InvalidArgumentException;
 
 /**
@@ -198,17 +201,15 @@ abstract class CampusFacility
     public function validateBaseConstraints(int $participants, TimeSlot $slot): void
     {
         if (! $this->isAvailable()) {
-            throw new InvalidArgumentException("Ruangan {$this->name} sedang dalam masa pemeliharaan.");
+            throw new FacilityMaintenanceException($this->name, $this->facilityCode);
         }
 
         if (! $this->canAccommodate($participants)) {
-            throw new InvalidArgumentException(
-                "Jumlah peserta ({$participants}) melebihi kapasitas maksimal {$this->name} ({$this->capacity} orang)."
-            );
+            throw new FacilityCapacityExceededException($this->name, $participants, $this->capacity);
         }
 
         if ($slot->getDurationMinutes() < 60) {
-            throw new InvalidArgumentException('Durasi peminjaman minimal 60 menit.');
+            throw new InvalidBorrowingRuleException('Durasi peminjaman minimal 60 menit.');
         }
     }
 

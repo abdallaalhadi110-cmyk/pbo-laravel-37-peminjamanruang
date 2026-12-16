@@ -3,6 +3,7 @@
 namespace App\Domain\Facilities;
 
 use App\Domain\Scheduling\TimeSlot;
+use App\Exceptions\InvalidBorrowingRuleException;
 use InvalidArgumentException;
 
 /**
@@ -133,7 +134,7 @@ class AuditoriumHall extends CampusFacility
     {
         $minParticipants = $this->getMinimumRecommendedParticipants();
         if ($participants < $minParticipants) {
-            throw new InvalidArgumentException(
+            throw new InvalidBorrowingRuleException(
                 "Auditorium {$this->name} memerlukan minimal {$minParticipants} peserta (20% kapasitas) agar efisien."
             );
         }

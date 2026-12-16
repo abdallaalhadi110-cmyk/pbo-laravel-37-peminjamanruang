@@ -3,6 +3,8 @@
 namespace App\Domain\Facilities;
 
 use App\Domain\Scheduling\TimeSlot;
+use App\Exceptions\FacilityCapacityExceededException;
+use App\Exceptions\InvalidBorrowingRuleException;
 use InvalidArgumentException;
 
 /**
@@ -130,13 +132,16 @@ class ComputerLab extends CampusFacility
     protected function validateFacilitySpecificRules(int $participants, TimeSlot $slot): void
     {
         if (! $this->hasSufficientWorkstations($participants)) {
-            throw new InvalidArgumentException(
-                "Peserta ({$participants} orang) melebihi jumlah unit PC tersedia ({$this->pcUnitCount} PC)."
+            throw new FacilityCapacityExceededException(
+                $this->name,
+                $participants,
+                $this->pcUnitCount,
+                'unit PC'
             );
         }
 
         if ($slot->getDurationMinutes() > 240) {
-            throw new InvalidArgumentException(
+            throw new InvalidBorrowingRuleException(
                 'Peminjaman Laboratorium Komputer dibatasi maksimal 4 jam (240 menit) per sesi.'
             );
         }
