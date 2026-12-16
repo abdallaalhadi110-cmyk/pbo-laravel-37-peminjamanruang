@@ -5,16 +5,16 @@
 @section('subheader', $building->area_zone . ' • ' . $building->floor_count . ' Lantai')
 
 @section('actions')
-    <a href="{{ route('buildings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
+    <a href="{{ route('buildings.index') }}" class="btn-outline-dv">Kembali</a>
 @endsection
 
 @section('content')
-<div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm">
+<div class="dv-card">
     <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-2">Informasi Gedung</h2>
     <p class="text-sm text-slate-600">{{ $building->description ?: 'Tidak ada catatan tambahan.' }}</p>
 </div>
 
-<div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+<div class="dv-card p-0 overflow-hidden">
     <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h2 class="font-bold text-slate-900">Ruang &amp; Lab di Gedung Ini ({{ $building->facilities->count() }})</h2>
     </div>
@@ -30,8 +30,7 @@
                         {{ $fac->facility_type === 'auditorium' ? 'AuditoriumHall' : 'ComputerLab' }}
                     </div>
                 </div>
-                <a href="{{ route('borrowings.create', ['facility_id' => $fac->id]) }}"
-                    class="btn-3d btn-3d-sm rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">
+                <a href="{{ route('borrowings.create', ['facility_id' => $fac->id]) }}" class="btn-save-dv btn-sm-dv">
                     Pinjam Ruang
                 </a>
             </div>

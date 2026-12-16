@@ -5,11 +5,11 @@
 @section('subheader', $organization->category . ' • Pembina: ' . $organization->advisor_name)
 
 @section('actions')
-    <a href="{{ route('organizations.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
+    <a href="{{ route('organizations.index') }}" class="btn-outline-dv">Kembali</a>
 @endsection
 
 @section('content')
-<div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+<div class="dv-card grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
     <div>
         <div class="text-xs text-slate-400 font-semibold uppercase">Email Kontak</div>
         <div class="font-medium text-slate-800 mt-1">{{ $organization->contact_email }}</div>
@@ -26,7 +26,7 @@
     </div>
 </div>
 
-<div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+<div class="dv-card p-0 overflow-hidden">
     <div class="px-5 py-4 border-b border-slate-200">
         <h2 class="font-bold text-slate-900">Riwayat Peminjaman Organisasi</h2>
     </div>

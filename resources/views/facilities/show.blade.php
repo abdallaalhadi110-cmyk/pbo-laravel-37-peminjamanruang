@@ -6,8 +6,7 @@
 
 @section('actions')
     @if ($facility->status === 'available')
-        <a href="{{ route('borrowings.create', ['facility_id' => $facility->id]) }}"
-            class="btn-3d rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
+        <a href="{{ route('borrowings.create', ['facility_id' => $facility->id]) }}" class="btn-save-dv">
             + Ajukan Peminjaman Ruang Ini
         </a>
     @endif
@@ -16,7 +15,7 @@
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 space-y-6">
-        <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="dv-card space-y-4">
             <div class="flex items-center justify-between">
                 <h2 class="font-bold text-slate-900">Profil &amp; Aturan Polimorfik Fasilitas</h2>
                 <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $facility->status === 'available' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' }}">
@@ -46,7 +45,7 @@
             </div>
         </div>
 
-        <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm">
+        <div class="dv-card">
             <h2 class="font-bold text-slate-900 mb-3">Checklist Kesiapan Otomatis (dari {{ class_basename($domainFacility) }})</h2>
             <ul class="space-y-2 text-sm text-slate-700">
                 @foreach ($domainFacility->getDefaultChecklist() as $item)
@@ -59,7 +58,7 @@
         </div>
     </div>
 
-    <div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-hidden h-fit">
+    <div class="dv-card p-0 overflow-hidden h-fit">
         <div class="px-5 py-4 border-b border-slate-200">
             <h2 class="font-bold text-slate-900">Jadwal Terpakai / Mendatang</h2>
             <p class="text-xs text-slate-500">Sistem menerapkan buffer {{ $domainFacility->calculateSetupBufferMinutes() }} menit sebelum &amp; sesudah jadwal berikut.</p>

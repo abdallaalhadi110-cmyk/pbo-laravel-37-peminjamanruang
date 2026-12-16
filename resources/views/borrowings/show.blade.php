@@ -6,12 +6,11 @@
 
 @section('actions')
     @if ($borrowing->permitLetter)
-        <a href="{{ route('permits.show', $borrowing->permitLetter) }}"
-            class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
+        <a href="{{ route('permits.show', $borrowing->permitLetter) }}" class="btn-primary-dv">
             Lihat &amp; Cetak Surat Izin
         </a>
     @endif
-    <a href="{{ route('borrowings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+    <a href="{{ route('borrowings.index') }}" class="btn-outline-dv">
         Kembali
     </a>
 @endsection
@@ -19,7 +18,7 @@
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 space-y-6">
-        <div class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="dv-card space-y-4">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="text-base font-bold text-slate-900">Informasi Kegiatan &amp; Fasilitas</h2>
                 @include('partials.status-badge', ['status' => $borrowing->status])
@@ -94,7 +93,7 @@
 
     <div class="space-y-4">
         @if (auth()->user()->isAdmin() && $borrowing->status === 'pending')
-            <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="dv-card space-y-4">
                 <h2 class="font-bold text-slate-900">Tindakan Persetujuan Admin</h2>
 
                 <form method="POST" action="{{ route('borrowings.approve', $borrowing) }}" class="space-y-3">
@@ -104,8 +103,7 @@
                         <textarea name="special_notes" rows="2" placeholder="Catatan untuk panitia atau petugas gedung..."
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
                     </div>
-                    <button type="submit"
-                        class="btn-3d w-full rounded-xl bg-emerald-600 py-2 text-sm font-bold text-white hover:bg-emerald-700">
+                    <button type="submit" class="btn-save-dv w-full">
                         Setujui &amp; Terbitkan Surat Izin
                     </button>
                 </form>
@@ -119,8 +117,7 @@
                         <textarea name="rejection_reason" rows="2" required placeholder="Wajib diisi jika menolak..."
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
                     </div>
-                    <button type="submit"
-                        class="btn-3d w-full rounded-xl bg-red-600 py-2 text-sm font-bold text-white hover:bg-red-700">
+                    <button type="submit" class="btn-danger-dv w-full">
                         Tolak Pengajuan
                     </button>
                 </form>
@@ -128,11 +125,11 @@
         @endif
 
         @if (auth()->user()->isAdmin() && $borrowing->status === 'approved')
-            <div class="rounded-xl bg-white border border-blue-100 p-5 shadow-sm space-y-3">
+            <div class="dv-card space-y-3">
                 <h2 class="font-bold text-slate-900">Penyelesaian Kegiatan</h2>
                 <form method="POST" action="{{ route('borrowings.complete', $borrowing) }}">
                     @csrf
-                    <button type="submit" class="btn-3d w-full rounded-xl bg-blue-600 py-2 text-sm font-bold text-white hover:bg-blue-700">
+                    <button type="submit" class="btn-primary-dv w-full">
                         Tandai Kegiatan Selesai
                     </button>
                 </form>
@@ -140,11 +137,11 @@
         @endif
 
         @if (in_array($borrowing->status, ['pending', 'approved'], true))
-            <div class="rounded-xl bg-white border border-red-100 p-5 shadow-sm">
+            <div class="dv-card">
                 <form method="POST" action="{{ route('borrowings.cancel', $borrowing) }}"
                     onsubmit="return confirm('Batalkan pengajuan peminjaman ini?')">
                     @csrf
-                    <button type="submit" class="btn-3d w-full rounded-xl bg-red-600 py-2 text-sm font-bold text-white hover:bg-red-700">
+                    <button type="submit" class="btn-danger-dv w-full">
                         Batalkan Peminjaman
                     </button>
                 </form>

@@ -5,7 +5,7 @@
 
 @section('content')
 @php($specs = $facility->specifications ?? [])
-<div class="max-w-3xl rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+<div class="max-w-3xl dv-card">
     <form method="POST" action="{{ route('facilities.update', $facility) }}" class="space-y-5">
         @csrf
         @method('PUT')
@@ -134,8 +134,8 @@
         </label>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="btn-3d rounded-xl bg-blue-600 px-5 py-2 text-sm font-bold text-white hover:bg-blue-700">Perbarui</button>
-            <a href="{{ route('facilities.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
+            <button type="submit" class="btn-primary-dv">Perbarui</button>
+            <a href="{{ route('facilities.index') }}" class="btn-outline-dv">Kembali</a>
         </div>
     </form>
 </div>

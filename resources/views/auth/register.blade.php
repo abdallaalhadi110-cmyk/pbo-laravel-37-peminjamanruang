@@ -3,9 +3,9 @@
 @section('title', 'Daftar Akun — SIMPRU Kampus')
 
 @section('content')
-<div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+<div class="dv-card p-0 overflow-hidden">
     <div class="bg-white border-b border-slate-200 px-6 py-5">
-        <h1 class="text-lg font-bold text-blue-950">Registrasi Perwakilan Organisasi</h1>
+        <h1 class="text-lg font-extrabold text-slate-900">Registrasi Perwakilan Organisasi</h1>
         <p class="text-xs text-slate-500 mt-0.5">Daftar untuk mengajukan peminjaman ruang &amp; laboratorium kampus</p>
     </div>
 
@@ -65,14 +65,13 @@
                 </div>
             </div>
 
-            <button type="submit"
-                class="btn-3d w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+            <button type="submit" class="btn-save-dv w-full py-2.5">
                 Daftar Akun
             </button>
         </form>
 
         <p class="text-center text-xs text-slate-500">
-            Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:underline">Masuk</a>
+            Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-700 hover:underline">Masuk</a>
         </p>
     </div>
 </div>

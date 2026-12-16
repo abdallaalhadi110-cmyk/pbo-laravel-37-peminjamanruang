@@ -5,19 +5,17 @@
 @section('subheader', 'Nomor: ' . $permitLetter->permit_number)
 
 @section('actions')
-    <button type="button" onclick="window.print()"
-        class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
+    <button type="button" onclick="window.print()" class="btn-primary-dv">
         Cetak / Simpan PDF
     </button>
-    <a href="{{ route('permits.verify', $permitLetter->verification_token) }}" target="_blank"
-        class="btn-3d rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100">
+    <a href="{{ route('permits.verify', $permitLetter->verification_token) }}" target="_blank" class="btn-outline-dv">
         Halaman Verifikasi QR
     </a>
 @endsection
 
 @section('content')
 @php($borrowing = $permitLetter->borrowing)
-<div class="print-container max-w-4xl mx-auto bg-white border border-slate-300 rounded-2xl shadow-sm p-8 sm:p-10 space-y-6 text-slate-900">
+<div class="print-container max-w-4xl mx-auto dv-card p-8 sm:p-10 space-y-6 text-slate-900">
     {{-- Kop Surat Resmi Kampus --}}
     <div class="border-b-4 border-double border-slate-900 pb-4 flex items-center justify-between gap-4">
         <div>

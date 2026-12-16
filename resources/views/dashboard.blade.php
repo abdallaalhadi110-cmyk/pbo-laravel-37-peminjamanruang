@@ -4,78 +4,71 @@
 @section('header', 'Dashboard Peminjaman Ruang & Fasilitas')
 @section('subheader', auth()->user()->isAdmin() ? 'Ringkasan operasional fasilitas seluruh kampus' : 'Ringkasan aktivitas peminjaman organisasi Anda')
 
-@section('actions')
-    <a href="{{ route('borrowings.create') }}"
-        class="btn-3d inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
-        + Ajukan Peminjaman
-    </a>
-@endsection
-
 @section('content')
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="rounded-xl bg-white p-5 border border-blue-100 shadow-sm">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Gedung Aktif</div>
-        <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $stats['buildings_count'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">Total {{ $stats['facilities_count'] }} ruang &amp; lab</div>
+{{-- 4 Matte 3D KPI Cards --}}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="dv-kpi-card dv-kpi-1">
+        <div class="dv-kpi-label">Gedung Aktif</div>
+        <div class="dv-kpi-value">{{ $stats['buildings_count'] }}</div>
+        <span class="dv-kpi-delta">{{ $stats['facilities_count'] }} Ruang &amp; Lab</span>
     </div>
 
-    <div class="rounded-xl bg-white p-5 border border-blue-100 shadow-sm">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Fasilitas Tersedia</div>
-        <div class="mt-2 text-3xl font-extrabold text-emerald-600">{{ $stats['available_facilities_count'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">Siap dipinjam organisasi</div>
+    <div class="dv-kpi-card dv-kpi-2">
+        <div class="dv-kpi-label">Fasilitas Tersedia</div>
+        <div class="dv-kpi-value">{{ $stats['available_facilities_count'] }}</div>
+        <span class="dv-kpi-delta">Siap Dipinjam</span>
     </div>
 
-    <div class="rounded-xl bg-white p-5 border border-blue-100 shadow-sm">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Menunggu Persetujuan</div>
-        <div class="mt-2 text-3xl font-extrabold text-amber-600">{{ $stats['pending_borrowings'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">Dari total {{ $stats['total_borrowings'] }} pengajuan</div>
+    <div class="dv-kpi-card dv-kpi-3">
+        <div class="dv-kpi-label">Menunggu Persetujuan</div>
+        <div class="dv-kpi-value">{{ $stats['pending_borrowings'] }}</div>
+        <span class="dv-kpi-delta">Total {{ $stats['total_borrowings'] }} Pengajuan</span>
     </div>
 
-    <div class="rounded-xl bg-white p-5 border border-blue-100 shadow-sm">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Disetujui &amp; Aktif</div>
-        <div class="mt-2 text-3xl font-extrabold text-blue-700">{{ $stats['approved_borrowings'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ $stats['upcoming_approved'] }} jadwal mendatang</div>
+    <div class="dv-kpi-card dv-kpi-4">
+        <div class="dv-kpi-label">Disetujui &amp; Aktif</div>
+        <div class="dv-kpi-value">{{ $stats['approved_borrowings'] }}</div>
+        <span class="dv-kpi-delta">{{ $stats['upcoming_approved'] }} Jadwal Mendatang</span>
     </div>
 </div>
 
 @if (auth()->user()->isAdmin() && $pendingApprovals->isNotEmpty())
-    <div class="rounded-xl bg-white border border-blue-200 p-5 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between">
+    <div class="dv-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-base font-bold text-blue-950">Antrean Persetujuan Admin</h2>
-                <p class="text-xs text-slate-500">Pengajuan berikut menunggu verifikasi dan penerbitan Surat Izin.</p>
+                <h2 class="dv-card-title">Antrean Persetujuan Admin</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Pengajuan berikut menunggu verifikasi dan penerbitan Surat Izin.</p>
             </div>
-            <a href="{{ route('borrowings.index', ['status' => 'pending']) }}"
-                class="btn-3d btn-3d-sm rounded-lg bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+            <a href="{{ route('borrowings.index', ['status' => 'pending']) }}" class="btn-outline-dv btn-sm-dv">
                 Lihat Semua &rarr;
             </a>
         </div>
-        <div class="overflow-x-auto bg-white rounded-lg border border-blue-100">
-            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-blue-50/70 text-xs uppercase text-blue-800">
+
+        <div class="overflow-x-auto">
+            <table class="dv-table">
+                <thead>
                     <tr>
-                        <th class="px-4 py-2.5 text-left">Kode &amp; Acara</th>
-                        <th class="px-4 py-2.5 text-left">Organisasi</th>
-                        <th class="px-4 py-2.5 text-left">Ruangan</th>
-                        <th class="px-4 py-2.5 text-left">Waktu</th>
-                        <th class="px-4 py-2.5 text-right">Tinjau</th>
+                        <th class="text-left">Kode &amp; Acara</th>
+                        <th class="text-left">Organisasi</th>
+                        <th class="text-left">Ruangan</th>
+                        <th class="text-left">Waktu</th>
+                        <th class="text-right">Tinjau</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody>
                     @foreach ($pendingApprovals as $item)
                         <tr>
-                            <td class="px-4 py-3">
+                            <td>
                                 <div class="font-semibold text-slate-900">{{ $item->event_title }}</div>
                                 <div class="text-xs text-slate-500 font-mono">{{ $item->booking_code }}</div>
                             </td>
-                            <td class="px-4 py-3 text-slate-700">{{ $item->organization->code }}</td>
-                            <td class="px-4 py-3 text-slate-700">{{ $item->facility->name }}</td>
-                            <td class="px-4 py-3 text-xs text-slate-600">
+                            <td class="font-medium">{{ $item->organization->code }}</td>
+                            <td>{{ $item->facility->name }}</td>
+                            <td class="text-xs text-slate-600">
                                 {{ $item->start_datetime->format('d/m/Y H:i') }} - {{ $item->end_datetime->format('H:i') }}
                             </td>
-                            <td class="px-4 py-3 text-right">
-                                <a href="{{ route('borrowings.show', $item) }}"
-                                    class="btn-3d btn-3d-sm inline-flex rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700">
+                            <td class="text-right">
+                                <a href="{{ route('borrowings.show', $item) }}" class="btn-primary-dv btn-sm-dv">
                                     Proses
                                 </a>
                             </td>
@@ -88,16 +81,16 @@
 @endif
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <div class="lg:col-span-2 rounded-xl bg-white border border-blue-100 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-blue-100 flex items-center justify-between">
-            <h2 class="font-bold text-blue-950">Peminjaman Terbaru</h2>
-            <a href="{{ route('borrowings.index') }}" class="text-xs font-semibold text-blue-600 hover:underline">Lihat Semua</a>
+    <div class="lg:col-span-2 dv-card">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+            <h2 class="dv-card-title">Peminjaman Terbaru</h2>
+            <a href="{{ route('borrowings.index') }}" class="btn-outline-dv btn-sm-dv">Lihat Semua</a>
         </div>
-        <div class="divide-y divide-slate-100">
+        <div class="divide-y divide-slate-200">
             @forelse ($recentBorrowings as $borrowing)
-                <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-blue-50/40">
+                <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <a href="{{ route('borrowings.show', $borrowing) }}" class="font-semibold text-slate-900 hover:text-blue-600 block truncate">
+                        <a href="{{ route('borrowings.show', $borrowing) }}" class="font-semibold text-slate-900 hover:text-blue-700 block truncate">
                             {{ $borrowing->event_title }}
                         </a>
                         <div class="text-xs text-slate-500 mt-0.5">
@@ -109,51 +102,50 @@
                     <div class="flex items-center gap-2">
                         @include('partials.status-badge', ['status' => $borrowing->status])
                         @if ($borrowing->permitLetter)
-                            <a href="{{ route('permits.show', $borrowing->permitLetter) }}"
-                                class="btn-3d btn-3d-sm rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-blue-700">
+                            <a href="{{ route('permits.show', $borrowing->permitLetter) }}" class="btn-primary-dv btn-sm-dv">
                                 Surat Izin
                             </a>
                         @endif
                     </div>
                 </div>
             @empty
-                <div class="p-6 text-center text-sm text-slate-500">Belum ada riwayat peminjaman.</div>
+                <div class="py-6 text-center text-sm text-slate-500">Belum ada riwayat peminjaman.</div>
             @endforelse
         </div>
     </div>
 
     <div class="space-y-6">
-        <div class="rounded-xl bg-white border border-blue-100 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-blue-100 flex items-center justify-between">
-                <h2 class="font-bold text-blue-950">Jadwal Terdekat</h2>
-                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Disetujui</span>
+        <div class="dv-card">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h2 class="dv-card-title">Jadwal Terdekat</h2>
+                <span class="dv-badge dv-badge-approved">Disetujui</span>
             </div>
-            <div class="divide-y divide-slate-100">
+            <div class="divide-y divide-slate-200">
                 @forelse ($upcomingSchedule as $sched)
-                    <div class="px-5 py-3 text-sm">
+                    <div class="py-3 text-sm">
                         <div class="font-semibold text-slate-800">{{ $sched->facility->name }}</div>
                         <div class="text-xs text-slate-600">{{ $sched->event_title }} ({{ $sched->organization->code }})</div>
-                        <div class="text-xs text-blue-600 font-semibold mt-1">
+                        <div class="text-xs text-blue-700 font-semibold mt-1">
                             {{ $sched->start_datetime->format('d M Y H:i') }} - {{ $sched->end_datetime->format('H:i') }}
                         </div>
                     </div>
                 @empty
-                    <div class="p-5 text-center text-xs text-slate-500">Tidak ada jadwal mendatang.</div>
+                    <div class="py-5 text-center text-xs text-slate-500">Tidak ada jadwal mendatang.</div>
                 @endforelse
             </div>
         </div>
 
-        <div class="rounded-xl bg-white border border-blue-100 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-blue-100 flex items-center justify-between">
-                <h2 class="font-bold text-blue-950">Fasilitas Kampus</h2>
-                <a href="{{ route('facilities.index') }}" class="text-xs font-semibold text-blue-600 hover:underline">Jelajahi</a>
+        <div class="dv-card">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h2 class="dv-card-title">Fasilitas Kampus</h2>
+                <a href="{{ route('facilities.index') }}" class="btn-outline-dv btn-sm-dv">Jelajahi</a>
             </div>
-            <div class="divide-y divide-slate-100">
+            <div class="divide-y divide-slate-200">
                 @foreach ($highlightedFacilities as $fac)
-                    <a href="{{ route('facilities.show', $fac) }}" class="block px-5 py-3 hover:bg-blue-50/40">
+                    <a href="{{ route('facilities.show', $fac) }}" class="block py-3 hover:bg-slate-50 rounded-lg px-2 -mx-2">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-sm font-semibold text-slate-800">{{ $fac->name }}</span>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full {{ $fac->status === 'available' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700' }}">
+                            <span class="dv-badge {{ $fac->status === 'available' ? 'dv-badge-approved' : 'dv-badge-rejected' }}">
                                 {{ $fac->status === 'available' ? 'Tersedia' : 'Maintenance' }}
                             </span>
                         </div>

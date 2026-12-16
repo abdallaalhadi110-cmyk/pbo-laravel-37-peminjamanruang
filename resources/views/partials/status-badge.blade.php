@@ -1,11 +1,11 @@
 @php
     $badgeClass = match ($status) {
-        'approved' => 'bg-emerald-100 text-emerald-800',
-        'pending' => 'bg-amber-100 text-amber-800',
-        'rejected' => 'bg-rose-100 text-rose-800',
-        'cancelled' => 'bg-slate-200 text-slate-700',
-        'completed' => 'bg-indigo-100 text-indigo-800',
-        default => 'bg-slate-100 text-slate-700',
+        'approved' => 'dv-badge-approved',
+        'pending' => 'dv-badge-pending',
+        'rejected' => 'dv-badge-rejected',
+        'cancelled' => 'dv-badge-cancelled',
+        'completed' => 'dv-badge-completed',
+        default => 'dv-badge-cancelled',
     };
 
     $label = match ($status) {
@@ -17,6 +17,4 @@
         default => ucfirst($status),
     };
 @endphp
-<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $badgeClass }}">
-    {{ $label }}
-</span>
+<span class="dv-badge {{ $badgeClass }}">{{ $label }}</span>

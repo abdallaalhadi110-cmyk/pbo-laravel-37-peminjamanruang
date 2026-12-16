@@ -4,7 +4,7 @@
 @section('header', 'Tambah Organisasi Peminjam')
 
 @section('content')
-<div class="max-w-2xl rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+<div class="max-w-2xl dv-card">
     <form method="POST" action="{{ route('organizations.store') }}" class="space-y-4">
         @csrf
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -54,8 +54,8 @@
         </label>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="btn-3d rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700">Simpan</button>
-            <a href="{{ route('organizations.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</a>
+            <button type="submit" class="btn-save-dv">Simpan</button>
+            <a href="{{ route('organizations.index') }}" class="btn-outline-dv">Batal</a>
         </div>
     </form>
 </div>

@@ -25,7 +25,7 @@
                 </div>
                 <div>
                     <span class="text-xs text-slate-400 block">Fasilitas &amp; Waktu</span>
-                    <strong class="text-indigo-700">{{ $permit->borrowing->facility->name }}</strong>
+                    <strong class="text-blue-700">{{ $permit->borrowing->facility->name }}</strong>
                     <div class="text-xs text-slate-600">
                         {{ $permit->borrowing->start_datetime->format('d M Y, H:i') }} - {{ $permit->borrowing->end_datetime->format('H:i') }} WIB
                     </div>
@@ -39,7 +39,7 @@
             <p class="text-rose-700">Token verifikasi <code class="font-mono bg-rose-50 px-1">{{ substr($token, 0, 18) }}...</code> tidak ditemukan di database kampus.</p>
         @endif
 
-        <a href="{{ route('login') }}" class="btn-3d block text-center rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">
+        <a href="{{ route('login') }}" class="btn-primary-dv w-full py-2.5">
             Buka Aplikasi SIMPRU Kampus
         </a>
     </div>

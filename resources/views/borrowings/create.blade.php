@@ -42,7 +42,7 @@
                                 <span class="font-semibold text-emerald-950">{{ $slot['label'] }}</span>
                                 <button type="button"
                                     onclick="applySuggestedSlot('{{ $slot['start'] }}', '{{ $slot['end'] }}')"
-                                    class="rounded bg-emerald-600 px-2.5 py-1 text-white font-semibold hover:bg-emerald-700">
+                                    class="btn-save-dv btn-sm-dv">
                                     Gunakan
                                 </button>
                             </div>
@@ -65,7 +65,7 @@
                                 </div>
                                 <button type="button"
                                     onclick="applySuggestedFacility('{{ $alt['id'] }}')"
-                                    class="btn-3d btn-3d-sm rounded-lg bg-blue-600 px-2.5 py-1 text-white font-semibold hover:bg-blue-700 shrink-0">
+                                    class="btn-primary-dv btn-sm-dv shrink-0">
                                     Pilih Ruang
                                 </button>
                             </div>
@@ -79,7 +79,7 @@
     </div>
 @endif
 
-<div class="max-w-3xl rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+<div class="max-w-3xl dv-card">
     <form method="POST" action="{{ route('borrowings.store') }}" class="space-y-4">
         @csrf
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -147,10 +147,10 @@
         </div>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="btn-3d rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+            <button type="submit" class="btn-save-dv">
                 Kirim Pengajuan Peminjaman
             </button>
-            <a href="{{ route('borrowings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <a href="{{ route('borrowings.index') }}" class="btn-outline-dv">
                 Batal
             </a>
         </div>
