@@ -6,17 +6,17 @@
 
 @section('actions')
     <a href="{{ route('reports.export-csv', request()->query()) }}"
-        class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+        class="btn-3d rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
         Export CSV
     </a>
     <button type="button" onclick="window.print()"
-        class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
         Cetak Laporan
     </button>
 @endsection
 
 @section('content')
-<form method="GET" action="{{ route('reports.index') }}" class="no-print rounded-xl bg-white p-4 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+<form method="GET" action="{{ route('reports.index') }}" class="no-print rounded-xl bg-white p-4 border border-blue-100 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
     <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Dari Tanggal</label>
         <input type="date" name="date_from" value="{{ $filters['date_from'] }}"
@@ -54,8 +54,8 @@
         </select>
     </div>
     <div class="flex gap-2">
-        <button type="submit" class="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">Terapkan</button>
-        <a href="{{ route('reports.index') }}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
+        <button type="submit" class="btn-3d flex-1 rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">Terapkan</button>
+        <a href="{{ route('reports.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
     </div>
 </form>
 

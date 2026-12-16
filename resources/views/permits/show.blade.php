@@ -6,11 +6,11 @@
 
 @section('actions')
     <button type="button" onclick="window.print()"
-        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 shadow-sm">
+        class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
         Cetak / Simpan PDF
     </button>
     <a href="{{ route('permits.verify', $permitLetter->verification_token) }}" target="_blank"
-        class="rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-100">
+        class="btn-3d rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100">
         Halaman Verifikasi QR
     </a>
 @endsection
@@ -21,7 +21,7 @@
     {{-- Kop Surat Resmi Kampus --}}
     <div class="border-b-4 border-double border-slate-900 pb-4 flex items-center justify-between gap-4">
         <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-indigo-700">Universitas &bull; Biro Sarana dan Prasarana Kampus</div>
+            <div class="text-xs font-bold uppercase tracking-widest text-blue-700">Universitas &bull; Biro Sarana dan Prasarana Kampus</div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1">
                 SURAT IZIN PEMINJAMAN FASILITAS KAMPUS
             </h2>

@@ -44,8 +44,8 @@
         </label>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Perbarui</button>
-            <a href="{{ route('buildings.index') }}" class="rounded-lg border border-slate-300 px-5 py-2 text-sm text-slate-700 hover:bg-slate-50">Kembali</a>
+            <button type="submit" class="btn-3d rounded-xl bg-blue-600 px-5 py-2 text-sm font-bold text-white hover:bg-blue-700">Perbarui</button>
+            <a href="{{ route('buildings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
         </div>
     </form>
 </div>

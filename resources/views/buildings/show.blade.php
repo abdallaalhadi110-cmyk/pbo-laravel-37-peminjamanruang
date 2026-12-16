@@ -5,7 +5,7 @@
 @section('subheader', $building->area_zone . ' • ' . $building->floor_count . ' Lantai')
 
 @section('actions')
-    <a href="{{ route('buildings.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Kembali</a>
+    <a href="{{ route('buildings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
 @endsection
 
 @section('content')
@@ -22,7 +22,7 @@
         @forelse ($building->facilities as $fac)
             <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <a href="{{ route('facilities.show', $fac) }}" class="font-semibold text-indigo-700 hover:underline">
+                    <a href="{{ route('facilities.show', $fac) }}" class="font-semibold text-blue-700 hover:underline">
                         [{{ $fac->code }}] {{ $fac->name }}
                     </a>
                     <div class="text-xs text-slate-500 mt-0.5">
@@ -31,7 +31,7 @@
                     </div>
                 </div>
                 <a href="{{ route('borrowings.create', ['facility_id' => $fac->id]) }}"
-                    class="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">
+                    class="btn-3d btn-3d-sm rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">
                     Pinjam Ruang
                 </a>
             </div>

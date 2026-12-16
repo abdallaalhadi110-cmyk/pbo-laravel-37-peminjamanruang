@@ -39,7 +39,7 @@
             <p class="text-rose-700">Token verifikasi <code class="font-mono bg-rose-50 px-1">{{ substr($token, 0, 18) }}...</code> tidak ditemukan di database kampus.</p>
         @endif
 
-        <a href="{{ route('login') }}" class="block text-center rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white hover:bg-slate-800">
+        <a href="{{ route('login') }}" class="btn-3d block text-center rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">
             Buka Aplikasi SIMPRU Kampus
         </a>
     </div>

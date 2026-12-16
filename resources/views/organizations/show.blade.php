@@ -5,7 +5,7 @@
 @section('subheader', $organization->category . ' • Pembina: ' . $organization->advisor_name)
 
 @section('actions')
-    <a href="{{ route('organizations.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Kembali</a>
+    <a href="{{ route('organizations.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
 @endsection
 
 @section('content')
@@ -34,7 +34,7 @@
         @forelse ($organization->borrowings as $item)
             <div class="px-5 py-3.5 flex items-center justify-between gap-3">
                 <div>
-                    <a href="{{ route('borrowings.show', $item) }}" class="font-semibold text-indigo-700 hover:underline">{{ $item->event_title }}</a>
+                    <a href="{{ route('borrowings.show', $item) }}" class="font-semibold text-blue-700 hover:underline">{{ $item->event_title }}</a>
                     <div class="text-xs text-slate-500">{{ $item->facility->name }} &bull; {{ $item->start_datetime->format('d M Y H:i') }}</div>
                 </div>
                 @include('partials.status-badge', ['status' => $item->status])

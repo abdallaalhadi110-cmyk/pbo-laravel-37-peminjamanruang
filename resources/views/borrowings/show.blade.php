@@ -7,11 +7,11 @@
 @section('actions')
     @if ($borrowing->permitLetter)
         <a href="{{ route('permits.show', $borrowing->permitLetter) }}"
-            class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+            class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
             Lihat &amp; Cetak Surat Izin
         </a>
     @endif
-    <a href="{{ route('borrowings.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+    <a href="{{ route('borrowings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
         Kembali
     </a>
 @endsection
@@ -105,7 +105,7 @@
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
                     </div>
                     <button type="submit"
-                        class="w-full rounded-lg bg-emerald-600 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                        class="btn-3d w-full rounded-xl bg-emerald-600 py-2 text-sm font-bold text-white hover:bg-emerald-700">
                         Setujui &amp; Terbitkan Surat Izin
                     </button>
                 </form>
@@ -120,7 +120,7 @@
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
                     </div>
                     <button type="submit"
-                        class="w-full rounded-lg bg-rose-600 py-2 text-sm font-semibold text-white hover:bg-rose-700">
+                        class="btn-3d w-full rounded-xl bg-red-600 py-2 text-sm font-bold text-white hover:bg-red-700">
                         Tolak Pengajuan
                     </button>
                 </form>
@@ -128,11 +128,11 @@
         @endif
 
         @if (auth()->user()->isAdmin() && $borrowing->status === 'approved')
-            <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="rounded-xl bg-white border border-blue-100 p-5 shadow-sm space-y-3">
                 <h2 class="font-bold text-slate-900">Penyelesaian Kegiatan</h2>
                 <form method="POST" action="{{ route('borrowings.complete', $borrowing) }}">
                     @csrf
-                    <button type="submit" class="w-full rounded-lg bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+                    <button type="submit" class="btn-3d w-full rounded-xl bg-blue-600 py-2 text-sm font-bold text-white hover:bg-blue-700">
                         Tandai Kegiatan Selesai
                     </button>
                 </form>
@@ -140,11 +140,11 @@
         @endif
 
         @if (in_array($borrowing->status, ['pending', 'approved'], true))
-            <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="rounded-xl bg-white border border-red-100 p-5 shadow-sm">
                 <form method="POST" action="{{ route('borrowings.cancel', $borrowing) }}"
                     onsubmit="return confirm('Batalkan pengajuan peminjaman ini?')">
                     @csrf
-                    <button type="submit" class="w-full rounded-lg border border-rose-300 bg-rose-50 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100">
+                    <button type="submit" class="btn-3d w-full rounded-xl bg-red-600 py-2 text-sm font-bold text-white hover:bg-red-700">
                         Batalkan Peminjaman
                     </button>
                 </form>

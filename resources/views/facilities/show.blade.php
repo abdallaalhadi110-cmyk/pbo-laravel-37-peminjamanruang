@@ -7,7 +7,7 @@
 @section('actions')
     @if ($facility->status === 'available')
         <a href="{{ route('borrowings.create', ['facility_id' => $facility->id]) }}"
-            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+            class="btn-3d rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
             + Ajukan Peminjaman Ruang Ini
         </a>
     @endif
@@ -31,9 +31,9 @@
                     <div class="text-xs text-slate-400">Kapasitas</div>
                     <div class="font-bold text-slate-900">{{ $facility->capacity }} orang</div>
                 </div>
-                <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
-                    <div class="text-xs text-slate-400">Buffer Persiapan</div>
-                    <div class="font-bold text-indigo-700">{{ $domainFacility->calculateSetupBufferMinutes() }} menit</div>
+                <div class="rounded-lg bg-blue-50/50 p-3 border border-blue-100">
+                    <div class="text-xs text-slate-500">Buffer Persiapan</div>
+                    <div class="font-bold text-blue-700">{{ $domainFacility->calculateSetupBufferMinutes() }} menit</div>
                 </div>
                 <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
                     <div class="text-xs text-slate-400">Biaya/Jam</div>
@@ -72,7 +72,7 @@
                         @include('partials.status-badge', ['status' => $booking->status])
                     </div>
                     <div class="text-xs text-slate-500">{{ $booking->organization->name }}</div>
-                    <div class="text-xs font-medium text-indigo-700">
+                    <div class="text-xs font-medium text-blue-700">
                         {{ $booking->start_datetime->format('d M Y H:i') }} - {{ $booking->end_datetime->format('H:i') }}
                     </div>
                 </div>

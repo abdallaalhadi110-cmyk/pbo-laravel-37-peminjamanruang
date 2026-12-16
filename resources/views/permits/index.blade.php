@@ -5,19 +5,19 @@
 @section('subheader', 'Dokumen izin penggunaan ruang yang telah disetujui beserta verifikasi QR')
 
 @section('content')
-<form method="GET" action="{{ route('permits.index') }}" class="rounded-xl bg-white p-4 border border-slate-200 flex flex-wrap gap-3 items-end">
+<form method="GET" action="{{ route('permits.index') }}" class="rounded-xl bg-white p-4 border border-blue-100 shadow-xs flex flex-wrap gap-3 items-end">
     <div class="flex-1 min-w-[220px]">
         <label class="block text-xs font-semibold text-slate-600 mb-1">Cari Nomor Surat / Acara / Kode Booking</label>
         <input type="text" name="search" value="{{ $search }}" placeholder="SI/KAMPUS/... atau nama acara..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500">
     </div>
-    <button type="submit" class="btn-3d rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Cari</button>
-    <a href="{{ route('permits.index') }}" class="btn-3d rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
+    <button type="submit" class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Cari</button>
+    <a href="{{ route('permits.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
 </form>
 
-<div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
+<div class="rounded-xl bg-white border border-blue-100 shadow-sm overflow-x-auto">
     <table class="min-w-full divide-y divide-slate-200 text-sm">
-        <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+        <thead class="bg-blue-50/70 text-xs uppercase text-blue-900">
             <tr>
                 <th class="px-5 py-3 text-left">Nomor Surat</th>
                 <th class="px-5 py-3 text-left">Kegiatan &amp; Organisasi</th>
@@ -29,8 +29,8 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($permits as $permit)
-                <tr class="hover:bg-slate-50">
-                    <td class="px-5 py-3.5 font-mono font-semibold text-emerald-700">{{ $permit->permit_number }}</td>
+                <tr class="hover:bg-blue-50/30">
+                    <td class="px-5 py-3.5 font-mono font-bold text-blue-700">{{ $permit->permit_number }}</td>
                     <td class="px-5 py-3.5">
                         <div class="font-semibold text-slate-900">{{ $permit->borrowing->event_title }}</div>
                         <div class="text-xs text-slate-500">{{ $permit->borrowing->organization->name }}</div>
@@ -40,9 +40,9 @@
                         {{ $permit->borrowing->start_datetime->format('d M Y, H:i') }} - {{ $permit->borrowing->end_datetime->format('H:i') }}
                     </td>
                     <td class="px-5 py-3.5 text-xs text-slate-500">{{ $permit->issued_at->format('d/m/Y') }}</td>
-                    <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
                         <a href="{{ route('permits.show', $permit) }}"
-                            class="inline-flex rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
+                            class="btn-3d btn-3d-sm inline-flex rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">
                             Buka Surat &amp; Cetak
                         </a>
                     </td>

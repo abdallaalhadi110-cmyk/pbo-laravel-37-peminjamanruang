@@ -6,17 +6,17 @@
 
 @section('actions')
     <a href="{{ route('borrowings.create') }}"
-        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        class="btn-3d rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">
         + Ajukan Peminjaman
     </a>
 @endsection
 
 @section('content')
-<form method="GET" action="{{ route('borrowings.index') }}" class="rounded-xl bg-white p-4 border border-slate-200 flex flex-wrap gap-3 items-end">
+<form method="GET" action="{{ route('borrowings.index') }}" class="rounded-xl bg-white p-4 border border-blue-100 shadow-xs flex flex-wrap gap-3 items-end">
     <div class="flex-1 min-w-[200px]">
         <label class="block text-xs font-semibold text-slate-600 mb-1">Cari Kode / Acara / Organisasi</label>
         <input type="text" name="search" value="{{ $search }}" placeholder="PMJ-..., nama acara, atau ruangan..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500">
     </div>
     <div class="w-44">
         <label class="block text-xs font-semibold text-slate-600 mb-1">Ruangan</label>
@@ -37,14 +37,14 @@
         </select>
     </div>
     <div class="flex gap-2">
-        <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Filter</button>
-        <a href="{{ route('borrowings.index') }}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
+        <button type="submit" class="btn-3d rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Filter</button>
+        <a href="{{ route('borrowings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
     </div>
 </form>
 
-<div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
+<div class="rounded-xl bg-white border border-blue-100 shadow-sm overflow-x-auto">
     <table class="min-w-full divide-y divide-slate-200 text-sm">
-        <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+        <thead class="bg-blue-50/70 text-xs uppercase text-blue-900">
             <tr>
                 <th class="px-4 py-3 text-left">Kode &amp; Acara</th>
                 <th class="px-4 py-3 text-left">Organisasi</th>
@@ -57,9 +57,9 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($borrowings as $item)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-blue-50/30">
                     <td class="px-4 py-3.5">
-                        <a href="{{ route('borrowings.show', $item) }}" class="font-semibold text-indigo-700 hover:underline">
+                        <a href="{{ route('borrowings.show', $item) }}" class="font-semibold text-blue-700 hover:underline">
                             {{ $item->event_title }}
                         </a>
                         <div class="text-xs font-mono text-slate-500">{{ $item->booking_code }}</div>
@@ -80,10 +80,10 @@
                     <td class="px-4 py-3.5 text-right whitespace-nowrap">
                         <div class="inline-flex items-center gap-2">
                             <a href="{{ route('borrowings.show', $item) }}"
-                                class="btn-3d btn-3d-sm rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Detail</a>
+                                class="btn-3d btn-3d-sm rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100">Detail</a>
                             @if ($item->permitLetter)
                                 <a href="{{ route('permits.show', $item->permitLetter) }}"
-                                    class="btn-3d btn-3d-sm rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700">Surat Izin</a>
+                                    class="btn-3d btn-3d-sm rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-blue-700">Surat Izin</a>
                             @endif
                         </div>
                     </td>

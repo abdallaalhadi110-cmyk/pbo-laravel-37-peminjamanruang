@@ -53,19 +53,19 @@
                 @endif
             </div>
 
-            <div class="rounded-lg bg-white border border-indigo-200 p-3.5">
-                <div class="text-xs font-bold uppercase text-indigo-800 mb-2">Rekomendasi Ruangan Alternatif Tersedia</div>
+            <div class="rounded-lg bg-white border border-blue-200 p-3.5">
+                <div class="text-xs font-bold uppercase text-blue-800 mb-2">Rekomendasi Ruangan Alternatif Tersedia</div>
                 @if (!empty($alert['alternative_facilities']))
                     <div class="space-y-2">
                         @foreach ($alert['alternative_facilities'] as $alt)
-                            <div class="flex items-center justify-between gap-2 text-xs bg-indigo-50 rounded px-3 py-2">
+                            <div class="flex items-center justify-between gap-2 text-xs bg-blue-50 rounded px-3 py-2">
                                 <div>
-                                    <div class="font-semibold text-indigo-950">[{{ $alt['code'] }}] {{ $alt['name'] }}</div>
-                                    <div class="text-indigo-700">{{ $alt['building'] }} &bull; Kapasitas {{ $alt['capacity'] }}</div>
+                                    <div class="font-semibold text-blue-950">[{{ $alt['code'] }}] {{ $alt['name'] }}</div>
+                                    <div class="text-blue-700">{{ $alt['building'] }} &bull; Kapasitas {{ $alt['capacity'] }}</div>
                                 </div>
                                 <button type="button"
                                     onclick="applySuggestedFacility('{{ $alt['id'] }}')"
-                                    class="rounded bg-indigo-600 px-2.5 py-1 text-white font-semibold hover:bg-indigo-700 shrink-0">
+                                    class="btn-3d btn-3d-sm rounded-lg bg-blue-600 px-2.5 py-1 text-white font-semibold hover:bg-blue-700 shrink-0">
                                     Pilih Ruang
                                 </button>
                             </div>
@@ -147,10 +147,10 @@
         </div>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 shadow-sm">
+            <button type="submit" class="btn-3d rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
                 Kirim Pengajuan Peminjaman
             </button>
-            <a href="{{ route('borrowings.index') }}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+            <a href="{{ route('borrowings.index') }}" class="btn-3d rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                 Batal
             </a>
         </div>

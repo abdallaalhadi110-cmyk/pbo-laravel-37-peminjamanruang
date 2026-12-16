@@ -6,7 +6,7 @@
     <title>@yield('title', 'SIMPRU Kampus')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 min-h-screen flex items-center justify-center p-4">
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-100 min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md">
         @yield('content')
     </div>
