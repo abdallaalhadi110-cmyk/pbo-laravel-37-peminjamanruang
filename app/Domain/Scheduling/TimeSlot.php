@@ -6,10 +6,10 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 
 /**
- * Representasi rentang waktu peminjaman terenkapsulasi (immutable access via getter).
- * Pertemuan 5: Encapsulation.
+ * Final Value Object untuk rentang waktu peminjaman (tidak dapat di-extend).
+ * Pertemuan 10: Final Class.
  */
-class TimeSlot
+final class TimeSlot
 {
     private DateTimeImmutable $start;
     private DateTimeImmutable $end;

@@ -3,15 +3,20 @@
 namespace App\Domain\Borrowing;
 
 use App\Domain\Scheduling\TimeSlot;
+use App\Traits\AuditableActivity;
 use DateTimeImmutable;
 use InvalidArgumentException;
 
 /**
- * Kebijakan operasional peminjaman ruang kampus dengan enkapsulasi parameter aturan.
- * Pertemuan 5: Encapsulation.
+ * Kebijakan operasional peminjaman ruang kampus dengan static helper & trait.
+ * Pertemuan 10: Static, Final, & Trait.
  */
 class BorrowingPolicy
 {
+    use AuditableActivity;
+
+    public const MAX_ACTIVE_PENDING_PER_ORG = 5;
+
     private int $minAdvanceHours;
     private int $maxAdvanceDays;
     private int $campusOpenHour;
@@ -88,5 +93,15 @@ class BorrowingPolicy
     public function validateDuration(TimeSlot $slot): bool
     {
         return $slot->getDurationMinutes() >= $this->minDurationMinutes;
+    }
+
+    public static function defaultCampusPolicy(): self
+    {
+        return new self();
+    }
+
+    public static function generateBookingCode(int $sequence): string
+    {
+        return self::generateScopedCode('PMJ', $sequence);
     }
 }

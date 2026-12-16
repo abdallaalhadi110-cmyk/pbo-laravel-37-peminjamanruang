@@ -48,7 +48,7 @@ abstract class CampusFacility
         $this->specifications = $specifications;
     }
 
-    public function getFacilityCode(): string
+    final public function getFacilityCode(): string
     {
         return $this->facilityCode;
     }
